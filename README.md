@@ -10,8 +10,7 @@
 
 > **<!-- n-skills:start -->130+<!-- n-skills:end --> skills for AWS Quick, across <!-- n-categories:start -->29<!-- n-categories:end --> disciplines. Upload a folder or a zip. Every skill is written to prepare a draft, not to approve one.**
 
-[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
-<!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-130%2B-blue)](skills/)<!-- badge-skills:end -->
+[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) <!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-130%2B-blue)](skills/)<!-- badge-skills:end -->
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-green)](https://agentskills.io)
 
 Not affiliated with, or endorsed by, Amazon Web Services. The skills are plain Markdown in the Agent Skills format, which AWS says AWS Quick skills follow, with one key from AWS's own catalog, `display_name`, that the specification does not define.
