@@ -1,0 +1,2167 @@
+{
+ "generated_from": {
+  "repository": "kesslernity/awesome-copilot-agent-skills",
+  "commit": "179c7c97b6c358f437d7379833274b40bca9db9a",
+  "dirty": false
+ },
+ "generator": "tools/generate.py",
+ "term_map": {
+  "rule": "'declarative agent(s)' is rewritten to 'agent(s)'. Matched without regard to case, with any whitespace between the two words (a line break included), on word boundaries, outside inline code spans and fenced code blocks. A leading article 'a' becomes 'an'. A capital first letter is kept. Applied to the description, the body (the heading that becomes display_name included) and the reference files. The run stops if the phrase is still present outside code after the rewrite.",
+  "replacements": {
+   "a declarative agent": "an agent",
+   "a declarative agents": "an agents",
+   "declarative agents": "agents",
+   "declarative agent": "agent"
+  }
+ },
+ "source_skill_count": 137,
+ "skill_count": 136,
+ "source_readme_skipped": 137,
+ "excluded": [
+  {
+   "name": "skill-file-reviewer",
+   "source": "skills/meta-skills/skill-file-reviewer",
+   "reason": "Its subject is the skill file format itself, and its rule set describes another runtime (exactly two front matter keys). AWS Quick's checker requires three. A ported copy would review Quick skills against the wrong rules. It returns when a Quick rule set has been written and run in the product."
+  }
+ ],
+ "skills": [
+  {
+   "name": "access-review-pack",
+   "display_name": "Access review pack",
+   "source": "skills/it-operations/access-review-pack",
+   "category": "it-operations",
+   "description_chars": 722,
+   "headroom": 302,
+   "reference_files": [
+    "references/anomaly-flags.md",
+    "references/owner-covering-note.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6683a498075d9394",
+   "zip_sha256": "f381a9ded7843e7e"
+  },
+  {
+   "name": "account-plan-builder",
+   "display_name": "Account plan builder",
+   "source": "skills/sales-bd/account-plan-builder",
+   "category": "sales-bd",
+   "description_chars": 732,
+   "headroom": 292,
+   "reference_files": [
+    "references/account-plan-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6e263a45feaf6ee4",
+   "zip_sha256": "491d557c659e2e6b"
+  },
+  {
+   "name": "agent-evaluation-plan",
+   "display_name": "Agent evaluation plan",
+   "source": "skills/meta-skills/agent-evaluation-plan",
+   "category": "meta-skills",
+   "description_chars": 918,
+   "headroom": 106,
+   "reference_files": [
+    "references/scenario-families.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [
+    "a declarative agent"
+   ],
+   "overridden": [],
+   "sha256": "c7a09c3e55837312",
+   "zip_sha256": "41a3101ffc0ef29f"
+  },
+  {
+   "name": "agent-instructions-drafter",
+   "display_name": "Agent instructions drafter",
+   "source": "skills/meta-skills/agent-instructions-drafter",
+   "category": "meta-skills",
+   "description_chars": 908,
+   "headroom": 116,
+   "reference_files": [
+    "references/global-rules-block.md",
+    "references/instructions-skeleton.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [
+    "a declarative agent"
+   ],
+   "overridden": [],
+   "sha256": "acc3de73bbb133dd",
+   "zip_sha256": "bf627f7bd3860f69"
+  },
+  {
+   "name": "agent-instructions-red-team",
+   "display_name": "Agent instructions red team",
+   "source": "skills/meta-skills/agent-instructions-red-team",
+   "category": "meta-skills",
+   "description_chars": 845,
+   "headroom": 179,
+   "reference_files": [
+    "references/exposure-families.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [
+    "a declarative agent"
+   ],
+   "overridden": [],
+   "sha256": "4b182bf392aaf6b4",
+   "zip_sha256": "53c2019761860a22"
+  },
+  {
+   "name": "announcement-drafter",
+   "display_name": "Announcement drafter",
+   "source": "skills/marketing-communications/announcement-drafter",
+   "category": "marketing-communications",
+   "description_chars": 753,
+   "headroom": 271,
+   "reference_files": [
+    "references/announcement-structures-and-approval-checklist.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d8eced97f0ff5223",
+   "zip_sha256": "6b71a6fba0b9e05e"
+  },
+  {
+   "name": "architecture-decision-record",
+   "display_name": "Architecture decision record",
+   "source": "skills/executive/architecture-decision-record",
+   "category": "executive",
+   "description_chars": 896,
+   "headroom": 128,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "bbfa0ca3ac68a466",
+   "zip_sha256": "a77995837f500d6f"
+  },
+  {
+   "name": "audit-prep-pack",
+   "display_name": "Audit prep pack",
+   "source": "skills/quality-audit/audit-prep-pack",
+   "category": "quality-audit",
+   "description_chars": 806,
+   "headroom": 218,
+   "reference_files": [
+    "references/audit-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "2ab18eace4ff2c12",
+   "zip_sha256": "ce147ccf504a0f69"
+  },
+  {
+   "name": "board-paper-skeleton",
+   "display_name": "Board paper skeleton",
+   "source": "skills/executive/board-paper-skeleton",
+   "category": "executive",
+   "description_chars": 799,
+   "headroom": 225,
+   "reference_files": [
+    "references/board-paper-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "19a5176c952a1496",
+   "zip_sha256": "18c29318840463c2"
+  },
+  {
+   "name": "branded-deck-builder",
+   "display_name": "Branded deck builder",
+   "source": "skills/writing-communication/branded-deck-builder",
+   "category": "writing-communication",
+   "description_chars": 725,
+   "headroom": 299,
+   "reference_files": [
+    "references/brand-rules-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "0c98dfae0ca4c6e1",
+   "zip_sha256": "926749ad2c65f8a4"
+  },
+  {
+   "name": "budget-variance-explainer",
+   "display_name": "Budget variance explainer",
+   "source": "skills/finance/budget-variance-explainer",
+   "category": "finance",
+   "description_chars": 799,
+   "headroom": 225,
+   "reference_files": [
+    "references/variance-hypothesis-families.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d37d7bfc2b6f2b8a",
+   "zip_sha256": "7354892cffdeadac"
+  },
+  {
+   "name": "campaign-brief-builder",
+   "display_name": "Campaign brief builder",
+   "source": "skills/marketing-communications/campaign-brief-builder",
+   "category": "marketing-communications",
+   "description_chars": 842,
+   "headroom": 182,
+   "reference_files": [
+    "references/brief-template-and-measure-guide.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "8cd0009bdf0338a4",
+   "zip_sha256": "d1659ecc55b376d3"
+  },
+  {
+   "name": "capex-request-pack",
+   "display_name": "Capex request pack",
+   "source": "skills/finance/capex-request-pack",
+   "category": "finance",
+   "description_chars": 819,
+   "headroom": 205,
+   "reference_files": [
+    "references/capex-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "1efeac0c30e76965",
+   "zip_sha256": "947becad4bce9f47"
+  },
+  {
+   "name": "case-study-drafter",
+   "display_name": "Case study drafter",
+   "source": "skills/marketing-communications/case-study-drafter",
+   "category": "marketing-communications",
+   "description_chars": 934,
+   "headroom": 90,
+   "reference_files": [
+    "references/confidentiality-checklist.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "b35308785cc42e2d",
+   "zip_sha256": "6c24ad7e7aebafed"
+  },
+  {
+   "name": "cash-forecast-assumptions-sheet",
+   "display_name": "Cash forecast assumptions sheet",
+   "source": "skills/finance/cash-forecast-assumptions-sheet",
+   "category": "finance",
+   "description_chars": 987,
+   "headroom": 37,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6f83a19e8e3c25cc",
+   "zip_sha256": "a2868f40911783fe"
+  },
+  {
+   "name": "cbo-reviewer",
+   "display_name": "CBO Reviewer",
+   "source": "skills/executive-review/cbo-reviewer",
+   "category": "executive-review",
+   "description_chars": 664,
+   "headroom": 360,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "05993e7de6827438",
+   "zip_sha256": "4c2ad7662388fb12"
+  },
+  {
+   "name": "cdo-reviewer",
+   "display_name": "CDO Reviewer",
+   "source": "skills/executive-review/cdo-reviewer",
+   "category": "executive-review",
+   "description_chars": 740,
+   "headroom": 284,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "262044bd187c2925",
+   "zip_sha256": "77e57041f0e00503"
+  },
+  {
+   "name": "cfo-reviewer",
+   "display_name": "CFO Reviewer",
+   "source": "skills/executive-review/cfo-reviewer",
+   "category": "executive-review",
+   "description_chars": 729,
+   "headroom": 295,
+   "reference_files": [
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "2eb14a686747de9c",
+   "zip_sha256": "4a92e293f4678980"
+  },
+  {
+   "name": "change-communication-plan",
+   "display_name": "Change communication plan",
+   "source": "skills/hr-people/change-communication-plan",
+   "category": "hr-people",
+   "description_chars": 817,
+   "headroom": 207,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6ac418a5dea9e49a",
+   "zip_sha256": "0ed9078b2baa4601"
+  },
+  {
+   "name": "change-request-pack",
+   "display_name": "Change request pack",
+   "source": "skills/it-operations/change-request-pack",
+   "category": "it-operations",
+   "description_chars": 790,
+   "headroom": 234,
+   "reference_files": [
+    "references/change-pack-fields.md",
+    "references/communications-templates.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d49a6dc8432676fb",
+   "zip_sha256": "249d54e0f605dd75"
+  },
+  {
+   "name": "chro-reviewer",
+   "display_name": "CHRO Reviewer",
+   "source": "skills/executive-review/chro-reviewer",
+   "category": "executive-review",
+   "description_chars": 626,
+   "headroom": 398,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "90b46edc7bbc9d58",
+   "zip_sha256": "47402375c73e3b83"
+  },
+  {
+   "name": "ciso-reviewer",
+   "display_name": "CISO Reviewer",
+   "source": "skills/executive-review/ciso-reviewer",
+   "category": "executive-review",
+   "description_chars": 629,
+   "headroom": 395,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "9e35e1df6b744836",
+   "zip_sha256": "f1e93c03cb45b46e"
+  },
+  {
+   "name": "claims-evidence-map",
+   "display_name": "Claims evidence map",
+   "source": "skills/writing-communication/claims-evidence-map",
+   "category": "writing-communication",
+   "description_chars": 823,
+   "headroom": 201,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "a18b0f86c81f476a",
+   "zip_sha256": "94bca9d61c27bb62"
+  },
+  {
+   "name": "clause-comparison-table",
+   "display_name": "Clause comparison table",
+   "source": "skills/legal-contracts/clause-comparison-table",
+   "category": "legal-contracts",
+   "description_chars": 921,
+   "headroom": 103,
+   "reference_files": [
+    "references/clause-elements.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "350bc18ece09f9bd",
+   "zip_sha256": "6a77c6b7ec90be5b"
+  },
+  {
+   "name": "cmo-reviewer",
+   "display_name": "CMO Reviewer",
+   "source": "skills/executive-review/cmo-reviewer",
+   "category": "executive-review",
+   "description_chars": 645,
+   "headroom": 379,
+   "reference_files": [
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "7f31eeb4d5dbf008",
+   "zip_sha256": "be6be85ba14c139c"
+  },
+  {
+   "name": "commitment-catcher",
+   "display_name": "Commitment Catcher",
+   "source": "skills/daily-briefings/commitment-catcher",
+   "category": "daily-briefings",
+   "description_chars": 678,
+   "headroom": 346,
+   "reference_files": [
+    "references/commitment-language.md",
+    "references/ledger-format.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "4b8b04259f7b2008",
+   "zip_sha256": "d6ec3f5de9618a52"
+  },
+  {
+   "name": "communication-pretest-panel",
+   "display_name": "Communication pre-test panel",
+   "source": "skills/marketing-communications/communication-pretest-panel",
+   "category": "marketing-communications",
+   "description_chars": 981,
+   "headroom": 43,
+   "reference_files": [
+    "references/persona-brief-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "9f41f4f1ce868bf5",
+   "zip_sha256": "b32b6fc309c06f4e"
+  },
+  {
+   "name": "content-calendar-planner",
+   "display_name": "Content calendar planner",
+   "source": "skills/marketing-communications/content-calendar-planner",
+   "category": "marketing-communications",
+   "description_chars": 802,
+   "headroom": 222,
+   "reference_files": [
+    "references/calendar-structure-and-cadence-checks.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "baaa45a86621e4d9",
+   "zip_sha256": "35268375fd5f9112"
+  },
+  {
+   "name": "contract-renewal-radar",
+   "display_name": "Contract renewal radar",
+   "source": "skills/procurement/contract-renewal-radar",
+   "category": "procurement",
+   "description_chars": 718,
+   "headroom": 306,
+   "reference_files": [
+    "references/renewal-terms-and-urgency.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "4ed3ee01a7cfa5e3",
+   "zip_sha256": "0d4877ef25b14e03"
+  },
+  {
+   "name": "contract-review-pack",
+   "display_name": "Contract review pack",
+   "source": "skills/legal-contracts/contract-review-pack",
+   "category": "legal-contracts",
+   "description_chars": 768,
+   "headroom": 256,
+   "reference_files": [
+    "references/abstraction-fields.md",
+    "references/playbook-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "1ee0bae7a55d727b",
+   "zip_sha256": "4acbd6a575d34d9d"
+  },
+  {
+   "name": "control-evidence-request-pack",
+   "display_name": "Control evidence request pack",
+   "source": "skills/security-grc/control-evidence-request-pack",
+   "category": "security-grc",
+   "description_chars": 789,
+   "headroom": 235,
+   "reference_files": [
+    "references/evidence-examples.md",
+    "references/request-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "e894c9bebb1ae821",
+   "zip_sha256": "87c6a1dffa29b889"
+  },
+  {
+   "name": "controls-gap-pack",
+   "display_name": "Controls gap pack",
+   "source": "skills/risk-ethics-compliance/controls-gap-pack",
+   "category": "risk-ethics-compliance",
+   "description_chars": 804,
+   "headroom": 220,
+   "reference_files": [
+    "references/gap-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "8e04e36c86b09e4c",
+   "zip_sha256": "7d6d37b8d3f67907"
+  },
+  {
+   "name": "coo-reviewer",
+   "display_name": "COO Reviewer",
+   "source": "skills/executive-review/coo-reviewer",
+   "category": "executive-review",
+   "description_chars": 683,
+   "headroom": 341,
+   "reference_files": [
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d3232236fc895dad",
+   "zip_sha256": "2def4e71ed3ed7c5"
+  },
+  {
+   "name": "corrective-action-tracker",
+   "display_name": "Corrective action tracker",
+   "source": "skills/quality-audit/corrective-action-tracker",
+   "category": "quality-audit",
+   "description_chars": 727,
+   "headroom": 297,
+   "reference_files": [
+    "references/tracker-fields-and-flags.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "f83164936b72eb25",
+   "zip_sha256": "c32a6fe70b54f42e"
+  },
+  {
+   "name": "course-outline-builder",
+   "display_name": "Course outline builder",
+   "source": "skills/learning-development/course-outline-builder",
+   "category": "learning-development",
+   "description_chars": 890,
+   "headroom": 134,
+   "reference_files": [
+    "references/objective-and-activity-defaults.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "f73bc8e3f85d5d73",
+   "zip_sha256": "5a5b595961086753"
+  },
+  {
+   "name": "cpo-reviewer",
+   "display_name": "CPO Reviewer",
+   "source": "skills/executive-review/cpo-reviewer",
+   "category": "executive-review",
+   "description_chars": 778,
+   "headroom": 246,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "0c552d801315fa2d",
+   "zip_sha256": "c1bee6e2546fb76e"
+  },
+  {
+   "name": "cro-reviewer",
+   "display_name": "CRO Reviewer",
+   "source": "skills/executive-review/cro-reviewer",
+   "category": "executive-review",
+   "description_chars": 662,
+   "headroom": 362,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "36c936960effe3c7",
+   "zip_sha256": "369be4016557b74d"
+  },
+  {
+   "name": "cto-reviewer",
+   "display_name": "CTO Reviewer",
+   "source": "skills/executive-review/cto-reviewer",
+   "category": "executive-review",
+   "description_chars": 809,
+   "headroom": 215,
+   "reference_files": [
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "490e6abbd06aec74",
+   "zip_sha256": "922f003287c4494c"
+  },
+  {
+   "name": "custom-daily-brief",
+   "display_name": "Custom Daily Brief",
+   "source": "skills/daily-briefings/custom-daily-brief",
+   "category": "daily-briefings",
+   "description_chars": 632,
+   "headroom": 392,
+   "reference_files": [
+    "references/brief-config.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "e5f72352c5054f2b",
+   "zip_sha256": "859ad3ade226e038"
+  },
+  {
+   "name": "customer-advocate-reviewer",
+   "display_name": "Customer Advocate Reviewer",
+   "source": "skills/executive-review/customer-advocate-reviewer",
+   "category": "executive-review",
+   "description_chars": 788,
+   "headroom": 236,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "3c4c942c542e783c",
+   "zip_sha256": "0464c9d6505d8079"
+  },
+  {
+   "name": "customer-feedback-theme-synthesis",
+   "display_name": "Customer feedback theme synthesis",
+   "source": "skills/customer-support/customer-feedback-theme-synthesis",
+   "category": "customer-support",
+   "description_chars": 891,
+   "headroom": 133,
+   "reference_files": [
+    "references/theme-coding-defaults.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "82f2075b31e15fd2",
+   "zip_sha256": "cf4ebe6fe44bf793"
+  },
+  {
+   "name": "data-dictionary-builder",
+   "display_name": "Data dictionary builder",
+   "source": "skills/data-analytics/data-dictionary-builder",
+   "category": "data-analytics",
+   "description_chars": 883,
+   "headroom": 141,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "4c4f1d74ac5c4199",
+   "zip_sha256": "5ac72a03a740f6ef"
+  },
+  {
+   "name": "data-incident-impact-brief",
+   "display_name": "Data incident impact brief",
+   "source": "skills/security-grc/data-incident-impact-brief",
+   "category": "security-grc",
+   "description_chars": 976,
+   "headroom": 48,
+   "reference_files": [
+    "references/data-categories.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "e277ad4d458816b4",
+   "zip_sha256": "067e7d58b433305a"
+  },
+  {
+   "name": "data-quality-issue-log",
+   "display_name": "Data quality issue log",
+   "source": "skills/data-analytics/data-quality-issue-log",
+   "category": "data-analytics",
+   "description_chars": 898,
+   "headroom": 126,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "a37a3ace6823b0c7",
+   "zip_sha256": "5da300031799e158"
+  },
+  {
+   "name": "dataset-insight-pack",
+   "display_name": "Dataset insight pack",
+   "source": "skills/data-analytics/dataset-insight-pack",
+   "category": "data-analytics",
+   "description_chars": 847,
+   "headroom": 177,
+   "reference_files": [
+    "references/insight-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "4b3b35468036d211",
+   "zip_sha256": "3103b32b4ac423b1"
+  },
+  {
+   "name": "deal-risk-review",
+   "display_name": "Deal risk review",
+   "source": "skills/sales-bd/deal-risk-review",
+   "category": "sales-bd",
+   "description_chars": 923,
+   "headroom": 101,
+   "reference_files": [
+    "references/risk-signal-catalogue.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "785ae1d6bccef1e6",
+   "zip_sha256": "39ebadc0927ef2ae"
+  },
+  {
+   "name": "decision-memo-builder",
+   "display_name": "Decision memo builder",
+   "source": "skills/executive/decision-memo-builder",
+   "category": "executive",
+   "description_chars": 777,
+   "headroom": 247,
+   "reference_files": [
+    "references/decision-memo-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "84783a4932ec1a33",
+   "zip_sha256": "f1eb03247cfd72d6"
+  },
+  {
+   "name": "discovery-call-prep",
+   "display_name": "Discovery call prep",
+   "source": "skills/sales-bd/discovery-call-prep",
+   "category": "sales-bd",
+   "description_chars": 774,
+   "headroom": 250,
+   "reference_files": [
+    "references/discovery-question-bank.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "556519e2b44b70fb",
+   "zip_sha256": "cfa96b2bd38bc906"
+  },
+  {
+   "name": "document-accessibility-check",
+   "display_name": "Document accessibility check",
+   "source": "skills/writing-communication/document-accessibility-check",
+   "category": "writing-communication",
+   "description_chars": 853,
+   "headroom": 171,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "0136c4c32c5cedae",
+   "zip_sha256": "5938f93f58c17214"
+  },
+  {
+   "name": "document-deidentification-pass",
+   "display_name": "Document de-identification pass",
+   "source": "skills/data-privacy/document-deidentification-pass",
+   "category": "data-privacy",
+   "description_chars": 927,
+   "headroom": 97,
+   "reference_files": [
+    "references/identifier-categories.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "7a46fa441c6c9d19",
+   "zip_sha256": "1f0243b2e543b852"
+  },
+  {
+   "name": "dpia-draft-pack",
+   "display_name": "DPIA draft pack",
+   "source": "skills/data-privacy/dpia-draft-pack",
+   "category": "data-privacy",
+   "description_chars": 866,
+   "headroom": 158,
+   "reference_files": [
+    "references/dpia-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "55aa780f5179f1e6",
+   "zip_sha256": "c4b06a9a53585873"
+  },
+  {
+   "name": "escalation-summary",
+   "display_name": "Escalation summary",
+   "source": "skills/customer-support/escalation-summary",
+   "category": "customer-support",
+   "description_chars": 837,
+   "headroom": 187,
+   "reference_files": [
+    "references/summary-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "11823e3e5d1bc663",
+   "zip_sha256": "bb54e524e527edf7"
+  },
+  {
+   "name": "esg-report-question-pack",
+   "display_name": "ESG report question pack",
+   "source": "skills/risk-ethics-compliance/esg-report-question-pack",
+   "category": "risk-ethics-compliance",
+   "description_chars": 891,
+   "headroom": 133,
+   "reference_files": [
+    "references/figure-topics-and-gap-types.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "91e953ebe4111c28",
+   "zip_sha256": "e28a9f2f3e2090e0"
+  },
+  {
+   "name": "estimate-to-sow",
+   "display_name": "Estimate to SOW",
+   "source": "skills/sales-bd/estimate-to-sow",
+   "category": "sales-bd",
+   "description_chars": 842,
+   "headroom": 182,
+   "reference_files": [
+    "references/sow-mapping-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "70920ee220ae25bb",
+   "zip_sha256": "0c0bb752ad7421d4"
+  },
+  {
+   "name": "executive-briefing-pack",
+   "display_name": "Executive briefing pack",
+   "source": "skills/executive/executive-briefing-pack",
+   "category": "executive",
+   "description_chars": 900,
+   "headroom": 124,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "244a69a5773290e0",
+   "zip_sha256": "8e94c5d569e022b5"
+  },
+  {
+   "name": "exit-interview-synthesis",
+   "display_name": "Exit interview synthesis",
+   "source": "skills/hr-people/exit-interview-synthesis",
+   "category": "hr-people",
+   "description_chars": 829,
+   "headroom": 195,
+   "reference_files": [
+    "references/anonymisation-and-codebook.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "ca791e349d2cec37",
+   "zip_sha256": "598f99253f553fa8"
+  },
+  {
+   "name": "expense-policy-precheck",
+   "display_name": "Expense policy precheck",
+   "source": "skills/finance/expense-policy-precheck",
+   "category": "finance",
+   "description_chars": 986,
+   "headroom": 38,
+   "reference_files": [
+    "references/expense-check-catalogue.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "f29c2b4b486c641f",
+   "zip_sha256": "01e87e02f2af3c77"
+  },
+  {
+   "name": "export-review-pack",
+   "display_name": "Export review pack",
+   "source": "skills/trade-compliance/export-review-pack",
+   "category": "trade-compliance",
+   "description_chars": 831,
+   "headroom": 193,
+   "reference_files": [
+    "references/review-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "ce8989fae46b3d3a",
+   "zip_sha256": "fc6615ed7f9168c9"
+  },
+  {
+   "name": "faq-builder",
+   "display_name": "FAQ builder",
+   "source": "skills/marketing-communications/faq-builder",
+   "category": "marketing-communications",
+   "description_chars": 954,
+   "headroom": 70,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d7ddf71ee3fef196",
+   "zip_sha256": "670bd55baafe0c4c"
+  },
+  {
+   "name": "frontline-skeptic-reviewer",
+   "display_name": "Frontline Sceptic Reviewer",
+   "source": "skills/executive-review/frontline-skeptic-reviewer",
+   "category": "executive-review",
+   "description_chars": 799,
+   "headroom": 225,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "29d16af019ec3cbc",
+   "zip_sha256": "cc94ad32b780e79a"
+  },
+  {
+   "name": "general-counsel-reviewer",
+   "display_name": "General Counsel Reviewer",
+   "source": "skills/executive-review/general-counsel-reviewer",
+   "category": "executive-review",
+   "description_chars": 758,
+   "headroom": 266,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "fef012c01f1072c2",
+   "zip_sha256": "7e379e1f9eafed83"
+  },
+  {
+   "name": "green-claims-review",
+   "display_name": "Green claims review",
+   "source": "skills/risk-ethics-compliance/green-claims-review",
+   "category": "risk-ethics-compliance",
+   "description_chars": 962,
+   "headroom": 62,
+   "reference_files": [
+    "references/claim-families-and-observation-types.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "130272e02457b107",
+   "zip_sha256": "3e4ce41c2a750658"
+  },
+  {
+   "name": "impact-log-builder",
+   "display_name": "Impact log builder",
+   "source": "skills/hr-people/impact-log-builder",
+   "category": "hr-people",
+   "description_chars": 900,
+   "headroom": 124,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d17ce524630f6976",
+   "zip_sha256": "76cff6c90ce1459e"
+  },
+  {
+   "name": "inbox-triage",
+   "display_name": "Inbox triage",
+   "source": "skills/email-inbox/inbox-triage",
+   "category": "email-inbox",
+   "description_chars": 829,
+   "headroom": 195,
+   "reference_files": [
+    "references/output-format.md",
+    "references/triage-rules.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "f74f5819702b0cdc",
+   "zip_sha256": "3fc0223544bd4fbc"
+  },
+  {
+   "name": "incident-postmortem-drafter",
+   "display_name": "Incident postmortem drafter",
+   "source": "skills/it-operations/incident-postmortem-drafter",
+   "category": "it-operations",
+   "description_chars": 871,
+   "headroom": 153,
+   "reference_files": [
+    "references/blameless-language.md",
+    "references/postmortem-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d0b8312ff9440227",
+   "zip_sha256": "42eb8fc456f50e90"
+  },
+  {
+   "name": "instrumentation-and-control-enrichment",
+   "display_name": "Instrumentation and control enrichment",
+   "source": "skills/engineering-pfd-to-pid/instrumentation-and-control-enrichment",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 859,
+   "headroom": 165,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "e7d138abecf2bbc4",
+   "zip_sha256": "e3fd9ebc693eb5c8"
+  },
+  {
+   "name": "interface-register-builder",
+   "display_name": "Interface register builder",
+   "source": "skills/engineering-document-control/interface-register-builder",
+   "category": "engineering-document-control",
+   "description_chars": 938,
+   "headroom": 86,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "40db1ff5f31c3d21",
+   "zip_sha256": "871ec79d1099a869"
+  },
+  {
+   "name": "internal-newsletter-drafter",
+   "display_name": "Internal newsletter drafter",
+   "source": "skills/marketing-communications/internal-newsletter-drafter",
+   "category": "marketing-communications",
+   "description_chars": 954,
+   "headroom": 70,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "04b75c50f24092d9",
+   "zip_sha256": "1144734b92d9f9d2"
+  },
+  {
+   "name": "interview-scorecard-builder",
+   "display_name": "Interview scorecard builder",
+   "source": "skills/hr-people/interview-scorecard-builder",
+   "category": "hr-people",
+   "description_chars": 842,
+   "headroom": 182,
+   "reference_files": [
+    "references/question-and-anchor-guide.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6e03339b499b87ac",
+   "zip_sha256": "49b8e3c8c1de41eb"
+  },
+  {
+   "name": "investor-reviewer",
+   "display_name": "Investor Reviewer",
+   "source": "skills/executive-review/investor-reviewer",
+   "category": "executive-review",
+   "description_chars": 681,
+   "headroom": 343,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "384645358d9eaac9",
+   "zip_sha256": "63f0e5775d3d6bd4"
+  },
+  {
+   "name": "invoice-exception-review",
+   "display_name": "Invoice exception review",
+   "source": "skills/finance/invoice-exception-review",
+   "category": "finance",
+   "description_chars": 993,
+   "headroom": 31,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "1c021b844113bac9",
+   "zip_sha256": "c9b649356fe38685"
+  },
+  {
+   "name": "job-description-drafter",
+   "display_name": "Job description drafter",
+   "source": "skills/hr-people/job-description-drafter",
+   "category": "hr-people",
+   "description_chars": 755,
+   "headroom": 269,
+   "reference_files": [
+    "references/inclusive-language-checklist.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "4a39055dd6492d11",
+   "zip_sha256": "08b474e6683eaa15"
+  },
+  {
+   "name": "knowledge-article-drafter",
+   "display_name": "Knowledge article drafter",
+   "source": "skills/it-operations/knowledge-article-drafter",
+   "category": "it-operations",
+   "description_chars": 996,
+   "headroom": 28,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "80515503bf18df9f",
+   "zip_sha256": "f33e296f8cf48854"
+  },
+  {
+   "name": "knowledge-base-hygiene-review",
+   "display_name": "Knowledge base hygiene review",
+   "source": "skills/it-operations/knowledge-base-hygiene-review",
+   "category": "it-operations",
+   "description_chars": 889,
+   "headroom": 135,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "a2013adc749c634e",
+   "zip_sha256": "50418225b87c9aae"
+  },
+  {
+   "name": "kpi-definition-sheet",
+   "display_name": "KPI definition sheet",
+   "source": "skills/data-analytics/kpi-definition-sheet",
+   "category": "data-analytics",
+   "description_chars": 854,
+   "headroom": 170,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "e302819a4f6ee16e",
+   "zip_sha256": "6360371a71d249d1"
+  },
+  {
+   "name": "kpi-weekly-report-writer",
+   "display_name": "KPI weekly report writer",
+   "source": "skills/reporting-analysis/kpi-weekly-report-writer",
+   "category": "reporting-analysis",
+   "description_chars": 832,
+   "headroom": 192,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d7716c8eb3885846",
+   "zip_sha256": "f0e82d280799845f"
+  },
+  {
+   "name": "lead-qualification-scorer",
+   "display_name": "Lead qualification scorer",
+   "source": "skills/sales-bd/lead-qualification-scorer",
+   "category": "sales-bd",
+   "description_chars": 889,
+   "headroom": 135,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "feafc85d5a87bcb4",
+   "zip_sha256": "3db5b902f42f4a69"
+  },
+  {
+   "name": "lessons-learned-synthesis",
+   "display_name": "Lessons learned synthesis",
+   "source": "skills/project-management/lessons-learned-synthesis",
+   "category": "project-management",
+   "description_chars": 835,
+   "headroom": 189,
+   "reference_files": [
+    "references/theme-codebook.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d76f52b8ab9b0c31",
+   "zip_sha256": "a00fa168aff5e9c5"
+  },
+  {
+   "name": "management-of-change-intake",
+   "display_name": "Management of change intake",
+   "source": "skills/engineering-document-control/management-of-change-intake",
+   "category": "engineering-document-control",
+   "description_chars": 933,
+   "headroom": 91,
+   "reference_files": [
+    "references/moc-intake-defaults.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "55c3272073ca62e0",
+   "zip_sha256": "7568f5f9bd67893e"
+  },
+  {
+   "name": "master-document-register-check",
+   "display_name": "Master document register check",
+   "source": "skills/engineering-document-control/master-document-register-check",
+   "category": "engineering-document-control",
+   "description_chars": 667,
+   "headroom": 357,
+   "reference_files": [
+    "references/register-tests.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "802742123c20b1c8",
+   "zip_sha256": "8c91fa23083bfd24"
+  },
+  {
+   "name": "meeting-minutes-writer",
+   "display_name": "Meeting minutes writer",
+   "source": "skills/meetings/meeting-minutes-writer",
+   "category": "meetings",
+   "description_chars": 943,
+   "headroom": 81,
+   "reference_files": [
+    "references/minutes-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "7e101563804465c7",
+   "zip_sha256": "a656025dfdb9c919"
+  },
+  {
+   "name": "meeting-prep-onepager",
+   "display_name": "Meeting prep one-pager",
+   "source": "skills/meetings/meeting-prep-onepager",
+   "category": "meetings",
+   "description_chars": 665,
+   "headroom": 359,
+   "reference_files": [
+    "references/example-brief.md",
+    "references/onepager-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "c007fdd3de057885",
+   "zip_sha256": "e025d9506802069f"
+  },
+  {
+   "name": "message-house-builder",
+   "display_name": "Message house builder",
+   "source": "skills/marketing-communications/message-house-builder",
+   "category": "marketing-communications",
+   "description_chars": 782,
+   "headroom": 242,
+   "reference_files": [
+    "references/message-house-structure-and-proof-grades.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d95b4804254618eb",
+   "zip_sha256": "b1026ff012ce569d"
+  },
+  {
+   "name": "month-end-close-checklist",
+   "display_name": "Month-end close checklist",
+   "source": "skills/finance/month-end-close-checklist",
+   "category": "finance",
+   "description_chars": 781,
+   "headroom": 243,
+   "reference_files": [
+    "references/close-task-families.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "71b2b362da023001",
+   "zip_sha256": "99106a22f70ba86d"
+  },
+  {
+   "name": "nda-triage",
+   "display_name": "NDA triage",
+   "source": "skills/legal-contracts/nda-triage",
+   "category": "legal-contracts",
+   "description_chars": 891,
+   "headroom": 133,
+   "reference_files": [
+    "references/nda-standard-positions-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "b676606dd9a52b13",
+   "zip_sha256": "216f6e09098b564e"
+  },
+  {
+   "name": "news-monitor-digest",
+   "display_name": "News Monitor Digest",
+   "source": "skills/reporting-analysis/news-monitor-digest",
+   "category": "reporting-analysis",
+   "description_chars": 604,
+   "headroom": 420,
+   "reference_files": [
+    "references/sources.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "7e059dbc3cb6eceb",
+   "zip_sha256": "aa95f194a4ca9ab5"
+  },
+  {
+   "name": "no-delete-guardrail",
+   "display_name": "No-delete guardrail",
+   "source": "skills/meta-skills/no-delete-guardrail",
+   "category": "meta-skills",
+   "description_chars": 863,
+   "headroom": 161,
+   "reference_files": [
+    "references/change-journal-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "b80438537be0b9af",
+   "zip_sha256": "d6f7dc8e41706a53"
+  },
+  {
+   "name": "nonconformance-report-drafter",
+   "display_name": "Nonconformance report drafter",
+   "source": "skills/quality-audit/nonconformance-report-drafter",
+   "category": "quality-audit",
+   "description_chars": 707,
+   "headroom": 317,
+   "reference_files": [
+    "references/ncr-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "0a5278bcff8e0c6a",
+   "zip_sha256": "66a6892312286a58"
+  },
+  {
+   "name": "onboarding-plan-builder",
+   "display_name": "Onboarding plan builder",
+   "source": "skills/hr-people/onboarding-plan-builder",
+   "category": "hr-people",
+   "description_chars": 822,
+   "headroom": 202,
+   "reference_files": [
+    "references/plan-structure-and-defaults.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "bbf84b95c839fba6",
+   "zip_sha256": "9567eec493f002ca"
+  },
+  {
+   "name": "performance-review-drafter",
+   "display_name": "Performance review drafter",
+   "source": "skills/hr-people/performance-review-drafter",
+   "category": "hr-people",
+   "description_chars": 890,
+   "headroom": 134,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "b0235e602ee52ed3",
+   "zip_sha256": "a9f80d78c5c8e7fb"
+  },
+  {
+   "name": "pfd-intake-and-extraction",
+   "display_name": "PFD intake and extraction",
+   "source": "skills/engineering-pfd-to-pid/pfd-intake-and-extraction",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 783,
+   "headroom": 241,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d9f3350676d5ba13",
+   "zip_sha256": "68cdcf23bf254f03"
+  },
+  {
+   "name": "pid-tool-readiness-mapping",
+   "display_name": "P&ID tool readiness mapping",
+   "source": "skills/engineering-pfd-to-pid/pid-tool-readiness-mapping",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 925,
+   "headroom": 99,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "52dfc8b20d922d82",
+   "zip_sha256": "b3b32f8fae46403e"
+  },
+  {
+   "name": "piping-enrichment",
+   "display_name": "Piping enrichment",
+   "source": "skills/engineering-pfd-to-pid/piping-enrichment",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 883,
+   "headroom": 141,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "1d604726d5e44ea9",
+   "zip_sha256": "01644684abe14b0f"
+  },
+  {
+   "name": "policy-change-briefing",
+   "display_name": "Policy change briefing",
+   "source": "skills/hr-people/policy-change-briefing",
+   "category": "hr-people",
+   "description_chars": 853,
+   "headroom": 171,
+   "reference_files": [
+    "references/briefing-and-faq-guide.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "f711c8dfb265384c",
+   "zip_sha256": "3aa482db4558472e"
+  },
+  {
+   "name": "policy-gap-review",
+   "display_name": "Policy gap review",
+   "source": "skills/security-grc/policy-gap-review",
+   "category": "security-grc",
+   "description_chars": 950,
+   "headroom": 74,
+   "reference_files": [
+    "references/gap-review-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "3d9827f128e165b9",
+   "zip_sha256": "0a7c47cfc0fe19c7"
+  },
+  {
+   "name": "policy-question-answerer",
+   "display_name": "Policy question answerer",
+   "source": "skills/hr-people/policy-question-answerer",
+   "category": "hr-people",
+   "description_chars": 858,
+   "headroom": 166,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6d881f093c9c0966",
+   "zip_sha256": "822791f5924ab0a0"
+  },
+  {
+   "name": "process-model-check",
+   "display_name": "Process model check",
+   "source": "skills/engineering-pfd-to-pid/process-model-check",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 747,
+   "headroom": 277,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d34780082b6665b4",
+   "zip_sha256": "61dd6acbb8b46117"
+  },
+  {
+   "name": "process-safety-flags",
+   "display_name": "Process safety flags",
+   "source": "skills/engineering-pfd-to-pid/process-safety-flags",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 977,
+   "headroom": 47,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d6314f838bc7af17",
+   "zip_sha256": "be0d234044a4342c"
+  },
+  {
+   "name": "procurement-reviewer",
+   "display_name": "Procurement Reviewer",
+   "source": "skills/executive-review/procurement-reviewer",
+   "category": "executive-review",
+   "description_chars": 842,
+   "headroom": 182,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "e6a8c2aacbf699d4",
+   "zip_sha256": "06c1b2c23cccfbc5"
+  },
+  {
+   "name": "product-requirements-draft",
+   "display_name": "Product requirements draft",
+   "source": "skills/product-management/product-requirements-draft",
+   "category": "product-management",
+   "description_chars": 981,
+   "headroom": 43,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "46cd02b6129f6ab1",
+   "zip_sha256": "df608c9d7292f1f6"
+  },
+  {
+   "name": "project-dashboard-builder",
+   "display_name": "Project dashboard builder",
+   "source": "skills/dashboards-microapps/project-dashboard-builder",
+   "category": "dashboards-microapps",
+   "description_chars": 808,
+   "headroom": 216,
+   "reference_files": [
+    "references/content-mapping.md",
+    "references/dashboard-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "99c4d86451380378",
+   "zip_sha256": "074461eea0e68485"
+  },
+  {
+   "name": "project-status-tracker",
+   "display_name": "Project status tracker",
+   "source": "skills/project-management/project-status-tracker",
+   "category": "project-management",
+   "description_chars": 839,
+   "headroom": 185,
+   "reference_files": [
+    "references/file-templates.md",
+    "references/raid-log-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "38ef724e67d47af6",
+   "zip_sha256": "8a480791dcfaf183"
+  },
+  {
+   "name": "proposal-skeleton",
+   "display_name": "Proposal skeleton",
+   "source": "skills/sales-bd/proposal-skeleton",
+   "category": "sales-bd",
+   "description_chars": 861,
+   "headroom": 163,
+   "reference_files": [
+    "references/proposal-section-defaults.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "a6562a5a30b61852",
+   "zip_sha256": "c30ba2cdc4d4bc41"
+  },
+  {
+   "name": "purchase-order-anomaly-review",
+   "display_name": "Purchase order anomaly review",
+   "source": "skills/procurement/purchase-order-anomaly-review",
+   "category": "procurement",
+   "description_chars": 719,
+   "headroom": 305,
+   "reference_files": [
+    "references/anomaly-patterns.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "4dbd937fe85d6f14",
+   "zip_sha256": "5d1f72ce21e01eee"
+  },
+  {
+   "name": "raid-log-review",
+   "display_name": "RAID log review",
+   "source": "skills/project-management/raid-log-review",
+   "category": "project-management",
+   "description_chars": 759,
+   "headroom": 265,
+   "reference_files": [
+    "references/review-tests.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "00787e8bb6d4d4b1",
+   "zip_sha256": "ae8bc96f9c554a6d"
+  },
+  {
+   "name": "regulatory-change-impact-note",
+   "display_name": "Regulatory change impact note",
+   "source": "skills/legal-contracts/regulatory-change-impact-note",
+   "category": "legal-contracts",
+   "description_chars": 863,
+   "headroom": 161,
+   "reference_files": [
+    "references/obligation-extraction-guide.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "fcaed4a1b0bda696",
+   "zip_sha256": "94624da37eedc13c"
+  },
+  {
+   "name": "release-notes-writer",
+   "display_name": "Release notes writer",
+   "source": "skills/product-management/release-notes-writer",
+   "category": "product-management",
+   "description_chars": 987,
+   "headroom": 37,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "5d461fac187527cf",
+   "zip_sha256": "579bd2d1bc41b6be"
+  },
+  {
+   "name": "report-attachment-analyzer",
+   "display_name": "Report Attachment Analyser",
+   "source": "skills/reporting-analysis/report-attachment-analyzer",
+   "category": "reporting-analysis",
+   "description_chars": 696,
+   "headroom": 328,
+   "reference_files": [
+    "references/report-config.md",
+    "references/summary-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "205efaa1c5f58e24",
+   "zip_sha256": "59923e9ea006b76c"
+  },
+  {
+   "name": "request-intake-triage",
+   "display_name": "Request intake triage",
+   "source": "skills/operations/request-intake-triage",
+   "category": "operations",
+   "description_chars": 773,
+   "headroom": 251,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "8fc5e6f55f1a5528",
+   "zip_sha256": "df36c287eb6fd81f"
+  },
+  {
+   "name": "rfp-comparison-pack",
+   "display_name": "RFP comparison pack",
+   "source": "skills/procurement/rfp-comparison-pack",
+   "category": "procurement",
+   "description_chars": 789,
+   "headroom": 235,
+   "reference_files": [
+    "references/comparison-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "1a3369b151e61ce0",
+   "zip_sha256": "c2cdf8f5a381d422"
+  },
+  {
+   "name": "rfp-requirements-pack",
+   "display_name": "RFP requirements pack",
+   "source": "skills/procurement/rfp-requirements-pack",
+   "category": "procurement",
+   "description_chars": 750,
+   "headroom": 274,
+   "reference_files": [
+    "references/requirement-writing-guide.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "2d45ee1feb677e0d",
+   "zip_sha256": "3516f60e63586f5e"
+  },
+  {
+   "name": "rfp-response-drafter",
+   "display_name": "RFP response drafter",
+   "source": "skills/sales-bd/rfp-response-drafter",
+   "category": "sales-bd",
+   "description_chars": 914,
+   "headroom": 110,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "996b141a23d6cfac",
+   "zip_sha256": "535b02517ea7138f"
+  },
+  {
+   "name": "risk-register-update",
+   "display_name": "Risk register update",
+   "source": "skills/security-grc/risk-register-update",
+   "category": "security-grc",
+   "description_chars": 845,
+   "headroom": 179,
+   "reference_files": [
+    "references/update-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "74968a6cbfe6410a",
+   "zip_sha256": "c7f00f76f08c3407"
+  },
+  {
+   "name": "runbook-drafter",
+   "display_name": "Runbook drafter",
+   "source": "skills/it-operations/runbook-drafter",
+   "category": "it-operations",
+   "description_chars": 807,
+   "headroom": 217,
+   "reference_files": [
+    "references/runbook-structure.md",
+    "references/step-extraction-rules.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "1f1c5769cea1bc9b",
+   "zip_sha256": "4a9fa00496d02dd2"
+  },
+  {
+   "name": "schedule-slip-explainer",
+   "display_name": "Schedule slip explainer",
+   "source": "skills/project-management/schedule-slip-explainer",
+   "category": "project-management",
+   "description_chars": 990,
+   "headroom": 34,
+   "reference_files": [
+    "references/slip-vocabulary.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "a549ec7f4ba9058e",
+   "zip_sha256": "5f5beaff14d6e173"
+  },
+  {
+   "name": "service-catalogue-entry",
+   "display_name": "Service catalogue entry",
+   "source": "skills/it-operations/service-catalogue-entry",
+   "category": "it-operations",
+   "description_chars": 791,
+   "headroom": 233,
+   "reference_files": [
+    "references/entry-fields.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "e63e4fc531e7589e",
+   "zip_sha256": "1ecbead25f171609"
+  },
+  {
+   "name": "sharepoint-review-sweeper",
+   "display_name": "SharePoint review sweeper",
+   "source": "skills/it-operations/sharepoint-review-sweeper",
+   "category": "it-operations",
+   "description_chars": 957,
+   "headroom": 67,
+   "reference_files": [
+    "references/notification-template.md",
+    "references/sweep-config.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "672451806cd8f6a1",
+   "zip_sha256": "5ec40ff397b64471"
+  },
+  {
+   "name": "skills-backup-keeper",
+   "display_name": "Skills backup keeper",
+   "source": "skills/meta-skills/skills-backup-keeper",
+   "category": "meta-skills",
+   "description_chars": 771,
+   "headroom": 253,
+   "reference_files": [
+    "references/backup-manifest-template.md",
+    "references/journal-template.md",
+    "references/restore-checklist.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "d3807ab8ccd6d4f3",
+   "zip_sha256": "73078206db949e31"
+  },
+  {
+   "name": "software-request-review",
+   "display_name": "Software request review",
+   "source": "skills/it-operations/software-request-review",
+   "category": "it-operations",
+   "description_chars": 990,
+   "headroom": 34,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "34b3f980cdecfbce",
+   "zip_sha256": "abd6bf9b72acbca9"
+  },
+  {
+   "name": "sop-drafter",
+   "display_name": "SOP drafter",
+   "source": "skills/operations/sop-drafter",
+   "category": "operations",
+   "description_chars": 877,
+   "headroom": 147,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "225892797b5e9191",
+   "zip_sha256": "5832f136f39c6be7"
+  },
+  {
+   "name": "sprint-review-summary",
+   "display_name": "Sprint review summary",
+   "source": "skills/project-management/sprint-review-summary",
+   "category": "project-management",
+   "description_chars": 869,
+   "headroom": 155,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6b839aa663f561ac",
+   "zip_sha256": "29d1c68079703b6c"
+  },
+  {
+   "name": "stakeholder-map-builder",
+   "display_name": "Stakeholder map builder",
+   "source": "skills/project-management/stakeholder-map-builder",
+   "category": "project-management",
+   "description_chars": 987,
+   "headroom": 37,
+   "reference_files": [
+    "references/rating-and-stance-rules.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "1d5bdbe38a59fd35",
+   "zip_sha256": "cc3b847ef3e6658f"
+  },
+  {
+   "name": "supplier-evaluation-matrix",
+   "display_name": "Supplier evaluation matrix",
+   "source": "skills/procurement/supplier-evaluation-matrix",
+   "category": "procurement",
+   "description_chars": 827,
+   "headroom": 197,
+   "reference_files": [
+    "references/scoring-basis-guide.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "fdcc4e4793e9c4b0",
+   "zip_sha256": "97edab3a5685a232"
+  },
+  {
+   "name": "tagging-and-numbering",
+   "display_name": "Tagging and numbering",
+   "source": "skills/engineering-pfd-to-pid/tagging-and-numbering",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 928,
+   "headroom": 96,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "54554397518518fb",
+   "zip_sha256": "98628134a669df27"
+  },
+  {
+   "name": "ticket-triage-pack",
+   "display_name": "Ticket triage pack",
+   "source": "skills/customer-support/ticket-triage-pack",
+   "category": "customer-support",
+   "description_chars": 778,
+   "headroom": 246,
+   "reference_files": [
+    "references/triage-defaults.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "97dab8a10e6b308a",
+   "zip_sha256": "0d95ebd751356dfb"
+  },
+  {
+   "name": "training-needs-synthesis",
+   "display_name": "Training needs synthesis",
+   "source": "skills/learning-development/training-needs-synthesis",
+   "category": "learning-development",
+   "description_chars": 955,
+   "headroom": 69,
+   "reference_files": [
+    "references/needs-codebook-and-anonymisation.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "6398d7efaf06f4a5",
+   "zip_sha256": "e722410670621bf8"
+  },
+  {
+   "name": "training-quiz-builder",
+   "display_name": "Training quiz builder",
+   "source": "skills/learning-development/training-quiz-builder",
+   "category": "learning-development",
+   "description_chars": 930,
+   "headroom": 94,
+   "reference_files": [
+    "references/item-writing-rules.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "5f9d02f61eedcbd1",
+   "zip_sha256": "eee4de70705a4747"
+  },
+  {
+   "name": "transcript-to-actions",
+   "display_name": "Transcript to actions",
+   "source": "skills/meetings/transcript-to-actions",
+   "category": "meetings",
+   "description_chars": 759,
+   "headroom": 265,
+   "reference_files": [
+    "references/actions-template.md",
+    "references/email-template.md",
+    "references/extraction-rules.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "186126eec7735223",
+   "zip_sha256": "c6e6f9d7e9608709"
+  },
+  {
+   "name": "transmittal-drafter",
+   "display_name": "Transmittal drafter",
+   "source": "skills/engineering-document-control/transmittal-drafter",
+   "category": "engineering-document-control",
+   "description_chars": 675,
+   "headroom": 349,
+   "reference_files": [
+    "references/transmittal-fields.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "a692b6be3949cdb0",
+   "zip_sha256": "f35a438a45bcf080"
+  },
+  {
+   "name": "user-personas-builder",
+   "display_name": "User personas builder",
+   "source": "skills/product-management/user-personas-builder",
+   "category": "product-management",
+   "description_chars": 925,
+   "headroom": 99,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "0c28d5efb84fc0f2",
+   "zip_sha256": "fb560c22fefc1700"
+  },
+  {
+   "name": "validation-and-review-package",
+   "display_name": "Validation and review package",
+   "source": "skills/engineering-pfd-to-pid/validation-and-review-package",
+   "category": "engineering-pfd-to-pid",
+   "description_chars": 770,
+   "headroom": 254,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "67a24709c6274f93",
+   "zip_sha256": "2a7489d5f49d9b51"
+  },
+  {
+   "name": "vendor-risk-screening-brief",
+   "display_name": "Vendor risk screening brief",
+   "source": "skills/security-grc/vendor-risk-screening-brief",
+   "category": "security-grc",
+   "description_chars": 925,
+   "headroom": 99,
+   "reference_files": [
+    "references/screening-topics.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "9b6ec538dcaf7a5c",
+   "zip_sha256": "d759141c4f93cd37"
+  },
+  {
+   "name": "vendor-security-questionnaire-prefill",
+   "display_name": "Vendor security questionnaire prefill",
+   "source": "skills/security-grc/vendor-security-questionnaire-prefill",
+   "category": "security-grc",
+   "description_chars": 894,
+   "headroom": 130,
+   "reference_files": [
+    "references/prefill-pack-structure.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "017ac22a8b645d47",
+   "zip_sha256": "a00ea912c38305b3"
+  },
+  {
+   "name": "weekly-status-update-writer",
+   "display_name": "Weekly status update writer",
+   "source": "skills/writing-communication/weekly-status-update-writer",
+   "category": "writing-communication",
+   "description_chars": 749,
+   "headroom": 275,
+   "reference_files": [],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "f1d29b67fbb72424",
+   "zip_sha256": "00bb677451f7772a"
+  },
+  {
+   "name": "works-council-reviewer",
+   "display_name": "Works Council Reviewer",
+   "source": "skills/executive-review/works-council-reviewer",
+   "category": "executive-review",
+   "description_chars": 828,
+   "headroom": 196,
+   "reference_files": [
+    "references/org-profile-template.md",
+    "references/persona.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "acc55d4a8d07d781",
+   "zip_sha256": "ce10cfc6ac06d0b2"
+  },
+  {
+   "name": "write-like-me",
+   "display_name": "Write like me",
+   "source": "skills/writing-communication/write-like-me",
+   "category": "writing-communication",
+   "description_chars": 655,
+   "headroom": 369,
+   "reference_files": [
+    "references/voice-profile-template.md"
+   ],
+   "binary_reference_files": [],
+   "terms_rewritten": [],
+   "overridden": [],
+   "sha256": "7ccb02af78dae187",
+   "zip_sha256": "517e7d29e47c35b5"
+  }
+ ]
+}

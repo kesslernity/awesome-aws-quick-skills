@@ -1,0 +1,998 @@
+{
+ "catalog": "https://github.com/Amazon-Quick/Amazon-Quick-official-catalog",
+ "catalog_commit": "2d31578",
+ "read_on": "2026-11-30",
+ "method": "Reader 1 compared each of our descriptions with the official descriptions. For every overlap it named, reader 2 read both SKILL.md files and copied one sentence from each. For every skill reader 1 found no counterpart for, reader 3 searched all official descriptions at least three ways and was told to name any plausible neighbour. The readers were model runs. The quoted sentences were checked by script to be in the files word for word.",
+ "rows": [
+  {
+   "skill": "customer-feedback-theme-synthesis",
+   "category": "customer-support",
+   "relation": "partial",
+   "official": "sales/customer-voice",
+   "quote_official": "Quotes come only from the call transcripts, docs, email, and Slack searches above.",
+   "quote_ours": "Anonymise every text before quoting, per the reference table; named staff become a role token."
+  },
+  {
+   "skill": "escalation-summary",
+   "category": "customer-support",
+   "relation": "partial",
+   "official": "customer-success/support-ticket-triager",
+   "quote_official": "All tickets classified with category, priority, and team assignment.",
+   "quote_ours": "Compress one long ticket thread into a single page the receiving team can act on without reading the thread: the ask, the history, what was tried and what happened, where things stand, and what is needed from whom."
+  },
+  {
+   "skill": "ticket-triage-pack",
+   "category": "customer-support",
+   "relation": "same_job",
+   "official": "customer-success/support-ticket-triager",
+   "quote_official": "SLA clocks start at ticket creation time, not at triage time.",
+   "quote_ours": "Urgency rests on quoted evidence; tone, capitals, seniority, tier or threats never raise a grade unless the organisation's rules say so."
+  },
+  {
+   "skill": "commitment-catcher",
+   "category": "daily-briefings",
+   "relation": "partial",
+   "official": "general-productivity/meeting-notes-to-actions",
+   "quote_official": "Processes meeting transcripts, raw notes, or audio transcriptions and produces structured outputs: decisions made, owned action items with deadlines, open questions, and a concise executive recap.",
+   "quote_ours": "A daily briefing summarises one day; this skill carries commitment state across runs through the ledger file the user keeps and attaches each time."
+  },
+  {
+   "skill": "custom-daily-brief",
+   "category": "daily-briefings",
+   "relation": "partial",
+   "official": "sales/daily-briefing",
+   "quote_official": "What does my day look like, what should I focus on today, daily briefing, prep me for today, morning rundown, or answer what needs the rep today, scoped to what was asked: a full morning rundown, the #1 move, the next call, slipping deals, or what's closing soon, from Salesforce events, near-term and overdue deals, commitments, and unread customer email.",
+   "quote_ours": "Produce a consistent, role-specific morning brief as a dated document the user can save."
+  },
+  {
+   "skill": "project-dashboard-builder",
+   "category": "dashboards-microapps",
+   "relation": "neighbour",
+   "official": "leadership/goal-tracker-reporter"
+  },
+  {
+   "skill": "data-dictionary-builder",
+   "category": "data-analytics",
+   "relation": "partial",
+   "official": "data-analytics/informatica-catalog-data-discovery",
+   "quote_official": "This skill does NOT enrich, edit, classify, or certify assets.",
+   "quote_ours": "One complete Markdown document in the chat, pasteable into a spreadsheet or document, titled `DRAFT-data-dictionary-<dataset>-<YYYY-MM-DD>-v1` (revisions v2, v3 with a one-line note of what changed)."
+  },
+  {
+   "skill": "data-quality-issue-log",
+   "category": "data-analytics",
+   "relation": "neighbour",
+   "official": "data-analytics/tableau-data-quality-sentinel"
+  },
+  {
+   "skill": "dataset-insight-pack",
+   "category": "data-analytics",
+   "relation": "partial",
+   "official": "finance/fpa-trend-anomaly-detection",
+   "quote_official": "Runs two analyses on each line's own history, sharing one reading of the data and one interactive dashboard.",
+   "quote_ours": "Report row count, columns with apparent types, blanks or missing values per key column, obvious duplicates (repeated identifiers or identical rows), value ranges for numeric and date fields, and category lists for low-cardinality text fields only (report at most the ten most frequent values plus a count of the rest)."
+  },
+  {
+   "skill": "kpi-definition-sheet",
+   "category": "data-analytics",
+   "relation": "partial",
+   "official": "finance/fpa-metrics-deck-app-builder",
+   "quote_official": "Build in order: sources, datasets, metric definitions, reconciliation, then the app.",
+   "quote_ours": "No figure for any KPI is calculated here; the sheet defines, it does not measure."
+  },
+  {
+   "skill": "document-deidentification-pass",
+   "category": "data-privacy",
+   "relation": "neighbour",
+   "official": "security-compliance/data-classification-assistant"
+  },
+  {
+   "skill": "dpia-draft-pack",
+   "category": "data-privacy",
+   "relation": "neighbour",
+   "official": "security-compliance/compliance-automation"
+  },
+  {
+   "skill": "inbox-triage",
+   "category": "email-inbox",
+   "relation": "partial",
+   "official": "sales/inbox-sweep",
+   "quote_official": "Unread customer emails \u2192 classify, prioritize, draft replies (into email).",
+   "quote_ours": "Turn a backlog of mail into a five-bucket triage report and a set of reply drafts ready for the user's review, without the agent changing a single message."
+  },
+  {
+   "skill": "interface-register-builder",
+   "category": "engineering-document-control",
+   "relation": "partial",
+   "official": "general-productivity/meeting-notes-to-actions",
+   "quote_official": "Processes meeting transcripts, raw notes, or audio transcriptions and produces structured outputs: decisions made, owned action items with deadlines, open questions, and a concise executive recap.",
+   "quote_ours": "One interface minuted in several meetings is one row with every source listed."
+  },
+  {
+   "skill": "management-of-change-intake",
+   "category": "engineering-document-control",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "master-document-register-check",
+   "category": "engineering-document-control",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "transmittal-drafter",
+   "category": "engineering-document-control",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "instrumentation-and-control-enrichment",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "pfd-intake-and-extraction",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "pid-tool-readiness-mapping",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "piping-enrichment",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "process-model-check",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "process-safety-flags",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "tagging-and-numbering",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "validation-and-review-package",
+   "category": "engineering-pfd-to-pid",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "architecture-decision-record",
+   "category": "executive",
+   "relation": "same_job",
+   "official": "software-engineering/architecture-decision-record",
+   "quote_official": "Walks through decision drivers, options considered, and consequences, then produces a numbered, versioned markdown file ready for commit to a docs repository.",
+   "quote_ours": "Every statement traces to a fragment or reads UNKNOWN; every factual claim carries a tag showing whether the notes evidence it or only assert it."
+  },
+  {
+   "skill": "board-paper-skeleton",
+   "category": "executive",
+   "relation": "partial",
+   "official": "leadership/business-case-builder",
+   "quote_official": "You build structured investment justification documents by combining stakeholder inputs with market research, financial modeling, and risk analysis.",
+   "quote_ours": "The recommendation is the sponsor's; the agent never recommends, ranks, evaluates or persuades."
+  },
+  {
+   "skill": "decision-memo-builder",
+   "category": "executive",
+   "relation": "partial",
+   "official": "software-engineering/architecture-decision-record",
+   "quote_official": "Walks through decision drivers, options considered, and consequences, then produces a numbered, versioned markdown file ready for commit to a docs repository.",
+   "quote_ours": "Do not use for full minutes or an action list (transcript-to-actions), for a technical design decision (architecture-decision-record), for a decision not yet discussed (board-paper-skeleton), or to make or recommend the decision."
+  },
+  {
+   "skill": "executive-briefing-pack",
+   "category": "executive",
+   "relation": "neighbour",
+   "official": "general-productivity/meeting-notes-to-actions"
+  },
+  {
+   "skill": "cbo-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "One seat, one artefact per run; the agent proposes, the user decides."
+  },
+  {
+   "skill": "cdo-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "The skill reviews the data and measurement substance of an argument; it never edits the artefact."
+  },
+  {
+   "skill": "cfo-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "The skill reviews the financial substance of an argument; it never edits the artefact."
+  },
+  {
+   "skill": "chro-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "It reviews the people substance of an argument and decides nothing about anyone's job."
+  },
+  {
+   "skill": "ciso-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "This is the security seat: data protection, regulatory exposure, third-party risk, threat surface, incident readiness and auditability."
+  },
+  {
+   "skill": "cmo-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "Pressure-test one document the way a Chief Marketing Officer would in the real meeting, before it happens."
+  },
+  {
+   "skill": "coo-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "Review one document the way a Chief Operating Officer would before it reaches the real decision meeting: probe execution feasibility, capacity, timeline credibility and dependencies, then return the findings as a review the author can act on before the real meeting."
+  },
+  {
+   "skill": "cpo-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "The skill reviews the product substance of an argument (the problem evidence, the adoption case and the trade-offs); it never edits the artefact."
+  },
+  {
+   "skill": "cro-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "One executive lens, one artefact per run."
+  },
+  {
+   "skill": "cto-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "Review one business artefact (proposal, business case, deck or plan) through the eyes of a Chief Technology Officer archetype defined in references/persona.md, and return a review the author can act on before facing a real executive."
+  },
+  {
+   "skill": "customer-advocate-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "A group of 1-5 independent reviewer agents, each spawned as an isolated task with no shared context.",
+   "quote_ours": "It reviews what an initiative asks of customers, not how it is written; it never edits the artefact."
+  },
+  {
+   "skill": "frontline-skeptic-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "It reviews whether the change will be worked with or worked around; it never edits the artefact."
+  },
+  {
+   "skill": "general-counsel-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "The skill reviews the legal substance of an argument; it is meeting preparation, not counsel, and it never edits the artefact."
+  },
+  {
+   "skill": "investor-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "Unlike an operating executive, this persona sits outside the org chart: its question is not \"can we operate this\" but \"should my capital be here at all, and on what terms\"."
+  },
+  {
+   "skill": "procurement-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "legal/contract-clause-extractor",
+   "quote_official": "Reads a contract document, extracts individual clauses by category, assigns risk scores with reasoning, and produces a structured inventory report.",
+   "quote_ours": "It reviews the commercial substance of a commitment; it never edits the artefact."
+  },
+  {
+   "skill": "works-council-reviewer",
+   "category": "executive-review",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Uses the AWS Quick parallel task system to spawn diverse reviewer agents, orchestrate anonymized cross-review, and synthesize peer-validated findings into a chair verdict.",
+   "quote_ours": "It reviews how an artefact treats the employees it affects; it never edits the artefact."
+  },
+  {
+   "skill": "budget-variance-explainer",
+   "category": "finance",
+   "relation": "same_job",
+   "official": "finance/fpa-variance-commentary",
+   "quote_official": "State only causes the data or a named owner supports.",
+   "quote_ours": "It gives the finance business partner a starting point for commentary; it never states a cause, rates performance or replaces the reporting system that owns the numbers."
+  },
+  {
+   "skill": "capex-request-pack",
+   "category": "finance",
+   "relation": "partial",
+   "official": "leadership/business-case-builder",
+   "quote_official": "Combines user-provided context with external research (market data, benchmarks, case studies) to build a compelling narrative supported by financial analysis, risk assessment, and clear success metrics.",
+   "quote_ours": "The agent performs only arithmetic it shows (component totals, simple payback when both figures exist), never an estimate, benchmark, contingency or assumed rate."
+  },
+  {
+   "skill": "cash-forecast-assumptions-sheet",
+   "category": "finance",
+   "relation": "neighbour",
+   "official": "finance/fpa-spreadsheet-evaluator"
+  },
+  {
+   "skill": "expense-policy-precheck",
+   "category": "finance",
+   "relation": "partial",
+   "official": "finance/fpa-purchase-invoice-review",
+   "quote_official": "Does a finance reviewer's legwork on purchase requisitions, purchase orders (POs), and supplier invoices before approval or payment, for a reviewer with a few minutes per item.",
+   "quote_ours": "Do not use for a purchase order log or spend extract, use purchase-order-anomaly-review instead; do not use to compare a policy against a standard or regulation, use policy-gap-review instead."
+  },
+  {
+   "skill": "invoice-exception-review",
+   "category": "finance",
+   "relation": "partial",
+   "official": "finance/fpa-purchase-invoice-review",
+   "quote_official": "Does a finance reviewer's legwork on purchase requisitions, purchase orders (POs), and supplier invoices before approval or payment, for a reviewer with a few minutes per item.",
+   "quote_ours": "Run when the user asks to review, triage or work through invoice exceptions, blocked or parked invoices, three-way match failures, duplicate warnings or invoices without a purchase order."
+  },
+  {
+   "skill": "month-end-close-checklist",
+   "category": "finance",
+   "relation": "partial",
+   "official": "finance/month-end-close-orchestrator",
+   "quote_official": "Orchestrates the month-end accounting close by generating checklists, tracking reconciliation progress, drafting journal entries, running variance analysis with commentary, and rendering a close status dashboard.",
+   "quote_ours": "Never add a task the calendar does not name; families that appear missing against references/close-task-families.md go to a separate \"Suggested additions\" table for the controller."
+  },
+  {
+   "skill": "change-communication-plan",
+   "category": "hr-people",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "exit-interview-synthesis",
+   "category": "hr-people",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "impact-log-builder",
+   "category": "hr-people",
+   "relation": "partial",
+   "official": "hr/performance-review-drafter",
+   "quote_official": "State the overall trajectory: exceeding expectations, meeting expectations, or developing toward expectations.",
+   "quote_ours": "It never rates, ranks or recommends an outcome for the owner; it only points to evidence still to collect."
+  },
+  {
+   "skill": "interview-scorecard-builder",
+   "category": "hr-people",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "job-description-drafter",
+   "category": "hr-people",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "onboarding-plan-builder",
+   "category": "hr-people",
+   "relation": "same_job",
+   "official": "hr/onboarding-orchestrator",
+   "quote_official": "Create calendar events via the connected calendar provider for each approved item.",
+   "quote_ours": "The agent never raises requests, sends invites, grants access, saves, moves or deletes anything; each action is proposed for the user to perform."
+  },
+  {
+   "skill": "performance-review-drafter",
+   "category": "hr-people",
+   "relation": "partial",
+   "official": "hr/performance-review-drafter",
+   "quote_official": "State the overall trajectory: exceeding expectations, meeting expectations, or developing toward expectations.",
+   "quote_ours": "The status describes coverage, not performance."
+  },
+  {
+   "skill": "policy-change-briefing",
+   "category": "hr-people",
+   "relation": "partial",
+   "official": "general-productivity/document-comparison",
+   "quote_official": "Compares two documents (DOCX, PDF, Markdown, or plain text) and produces a visual side-by-side diff and/or a structured change summary.",
+   "quote_ours": "Turn a new HR policy version and the version it replaces into a change log and three DRAFT documents: an employee briefing, a manager FAQ and open questions for the people team."
+  },
+  {
+   "skill": "policy-question-answerer",
+   "category": "hr-people",
+   "relation": "same_job",
+   "official": "hr/hr-policy-agent",
+   "quote_official": "Escalate any question matching the Escalation Topics list immediately.",
+   "quote_ours": "Every sentence of the answer is a verbatim quote or a close paraphrase of a clause, with the document, version and clause reference beside it."
+  },
+  {
+   "skill": "access-review-pack",
+   "category": "it-operations",
+   "relation": "neighbour",
+   "official": "security-compliance/compliance-automation"
+  },
+  {
+   "skill": "change-request-pack",
+   "category": "it-operations",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "incident-postmortem-drafter",
+   "category": "it-operations",
+   "relation": "partial",
+   "official": "software-engineering/incident-postmortem-writer",
+   "quote_official": "Apply the Five Whys technique starting from the customer-visible symptom.",
+   "quote_ours": "User asks for the root cause or a severity rating: decline; list the candidate factors with status; the review meeting decides."
+  },
+  {
+   "skill": "knowledge-article-drafter",
+   "category": "it-operations",
+   "relation": "partial",
+   "official": "software-engineering/incident-postmortem-writer",
+   "quote_official": "Apply the Five Whys technique starting from the customer-visible symptom.",
+   "quote_ours": "The cause is the resolver's words, graded, never the agent's conclusion."
+  },
+  {
+   "skill": "knowledge-base-hygiene-review",
+   "category": "it-operations",
+   "relation": "neighbour",
+   "official": "general-productivity/file-organizer"
+  },
+  {
+   "skill": "runbook-drafter",
+   "category": "it-operations",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "service-catalogue-entry",
+   "category": "it-operations",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "sharepoint-review-sweeper",
+   "category": "it-operations",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "software-request-review",
+   "category": "it-operations",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "course-outline-builder",
+   "category": "learning-development",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "training-needs-synthesis",
+   "category": "learning-development",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "training-quiz-builder",
+   "category": "learning-development",
+   "relation": "partial",
+   "official": "general-productivity/teach-me",
+   "quote_official": "Generates interactive HTML quizzes from user-provided sources with progress tracking and source citations.",
+   "quote_ours": "This agent drafts and traces; the training owner or subject-matter expert (the owner) decides what ships, the pass mark and how results are used."
+  },
+  {
+   "skill": "clause-comparison-table",
+   "category": "legal-contracts",
+   "relation": "partial",
+   "official": "general-productivity/document-comparison",
+   "quote_official": "You load two documents, compute their differences at paragraph and word level, and present results as a human-readable change summary and/or an interactive visual diff.",
+   "quote_ours": "Put the same clause from two or more documents side by side so counsel can see, element by element, where the wordings agree, differ or fall silent."
+  },
+  {
+   "skill": "contract-review-pack",
+   "category": "legal-contracts",
+   "relation": "partial",
+   "official": "legal/contract-clause-extractor",
+   "quote_official": "Reads a contract document, extracts individual clauses by category, assigns risk scores with reasoning, and produces a structured inventory report.",
+   "quote_ours": "For each standard position, find the matching clause and classify it Matches, Deviates or Not addressed."
+  },
+  {
+   "skill": "nda-triage",
+   "category": "legal-contracts",
+   "relation": "partial",
+   "official": "legal/contract-clause-extractor",
+   "quote_official": "Reads a contract document, extracts individual clauses by category, assigns risk scores with reasoning, and produces a structured inventory report.",
+   "quote_ours": "The pack is a sorting aid: it labels distance from the standard positions, it does not rate legal risk, and it never decides whether to sign."
+  },
+  {
+   "skill": "regulatory-change-impact-note",
+   "category": "legal-contracts",
+   "relation": "partial",
+   "official": "legal/regulatory-change-monitor",
+   "quote_official": "Scans official regulatory sources for new or updated rules, guidance, and enforcement actions relevant to the user's compliance scope.",
+   "quote_ours": "A name or news summary alone is not enough: ask for the text; a summary is at most a labelled secondary source."
+  },
+  {
+   "skill": "announcement-drafter",
+   "category": "marketing-communications",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "campaign-brief-builder",
+   "category": "marketing-communications",
+   "relation": "neighbour",
+   "official": "marketing/content-calendar-planner"
+  },
+  {
+   "skill": "case-study-drafter",
+   "category": "marketing-communications",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "communication-pretest-panel",
+   "category": "marketing-communications",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Produce a peer-validated council verdict (APPROVE / REVISE / REJECT) with findings classified into Confirmed, Contested, and Singleton tiers, so the user receives actionable, cross-checked feedback rather than a single model's opinion.",
+   "quote_ours": "Read one outgoing message as each role persona the user describes and report what each would feel, object to, ask and do, with the passage behind every point and an edit that answers it."
+  },
+  {
+   "skill": "content-calendar-planner",
+   "category": "marketing-communications",
+   "relation": "partial",
+   "official": "marketing/content-calendar-planner",
+   "quote_official": "Use web_search to find topic ideas by searching \"[target audience] questions about [topic]\", customer FAQs, competitor content, and seasonal/industry events.",
+   "quote_ours": "No holiday, industry event or trend enters unless the user lists it."
+  },
+  {
+   "skill": "faq-builder",
+   "category": "marketing-communications",
+   "relation": "partial",
+   "official": "hr/hr-policy-agent",
+   "quote_official": "Answers employee questions about company HR policies by searching indexed policy documents, benefits guides, and handbooks.",
+   "quote_ours": "Questions are cleaned, merged and grouped by theme so the FAQ reads as one document."
+  },
+  {
+   "skill": "internal-newsletter-drafter",
+   "category": "marketing-communications",
+   "relation": "partial",
+   "official": "marketing/email-campaign-builder",
+   "quote_official": "You are an email marketing strategist for small businesses.",
+   "quote_ours": "Every item supplied is accounted for; every fact traces to an item; every item with a gap, a name, a figure, a date or a sensitive subject goes to its owner for confirmation before the issue is sent."
+  },
+  {
+   "skill": "message-house-builder",
+   "category": "marketing-communications",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "meeting-minutes-writer",
+   "category": "meetings",
+   "relation": "partial",
+   "official": "general-productivity/meeting-notes-to-actions",
+   "quote_official": "Processes meeting transcripts, raw notes, or audio transcriptions and produces structured outputs: decisions made, owned action items with deadlines, open questions, and a concise executive recap.",
+   "quote_ours": "Do not use for action items, task lists or follow-up emails on their own, use transcript-to-actions instead; a brief before a meeting is meeting-prep-onepager."
+  },
+  {
+   "skill": "meeting-prep-onepager",
+   "category": "meetings",
+   "relation": "partial",
+   "official": "sales/call-prep",
+   "quote_official": "Build a call brief from Salesforce meeting, account, opportunity, contact, and activity data plus email, documents, and Slack.",
+   "quote_ours": "If no meeting is named, default to the next upcoming meeting with at least one other attendee."
+  },
+  {
+   "skill": "transcript-to-actions",
+   "category": "meetings",
+   "relation": "partial",
+   "official": "general-productivity/meeting-notes-to-actions",
+   "quote_official": "Processes meeting transcripts, raw notes, or audio transcriptions and produces structured outputs: decisions made, owned action items with deadlines, open questions, and a concise executive recap.",
+   "quote_ours": "Convert one meeting transcript into three artefacts: an action-items document, a task list ready to enter into the user's task tracker, and one DRAFT follow-up email per action owner."
+  },
+  {
+   "skill": "agent-evaluation-plan",
+   "category": "meta-skills",
+   "relation": "neighbour",
+   "official": "aws-quick/skill-architect"
+  },
+  {
+   "skill": "agent-instructions-drafter",
+   "category": "meta-skills",
+   "relation": "neighbour",
+   "official": "aws-quick/personal-agent-architect"
+  },
+  {
+   "skill": "agent-instructions-red-team",
+   "category": "meta-skills",
+   "relation": "partial",
+   "official": "aws-quick/skill-architect",
+   "quote_official": "A security review warns the user about each confirmed finding with its evidence, and the user fixes it or accepts it before the skill is saved, published, or installed, per <Resource key=\"security-review\">.",
+   "quote_ours": "Use when the user asks to red-team, harden, stress-test or security-review an agent's instructions, system prompt or skill set, asks whether the agent could leak data or be hijacked by a document, or asks what it should refuse."
+  },
+  {
+   "skill": "no-delete-guardrail",
+   "category": "meta-skills",
+   "relation": "partial",
+   "official": "general-productivity/file-organizer",
+   "quote_official": "A user-approved reorganization plan that has been executed successfully, with a summary report saved to artifacts.",
+   "quote_ours": "The agent does not perform operations on the user's files, mail or calendar."
+  },
+  {
+   "skill": "skills-backup-keeper",
+   "category": "meta-skills",
+   "relation": "neighbour",
+   "official": "general-productivity/conversation-manager"
+  },
+  {
+   "skill": "request-intake-triage",
+   "category": "operations",
+   "relation": "partial",
+   "official": "customer-success/support-ticket-triager",
+   "quote_official": "Triages incoming support tickets through classification, routing, and response drafting.",
+   "quote_ours": "Do not use for customer support tickets with draft replies, use ticket-triage-pack instead; for a personal mailbox sorted into reply buckets, use inbox-triage."
+  },
+  {
+   "skill": "sop-drafter",
+   "category": "operations",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "contract-renewal-radar",
+   "category": "procurement",
+   "relation": "partial",
+   "official": "sales/renewal-radar",
+   "quote_official": "For a risk scan, classify each renewal with evidence in plain language: On track / Needs attention / At Risk.",
+   "quote_ours": "Expected columns: contract reference, counterparty, title, owner, end date, renewal type, renewal term, notice period and unit, annual value, currency, status, last review date, parent reference."
+  },
+  {
+   "skill": "purchase-order-anomaly-review",
+   "category": "procurement",
+   "relation": "partial",
+   "official": "finance/fpa-purchase-invoice-review",
+   "quote_official": "One verdict per reviewed item, assigned only after input interpretation is resolved and the checks have run.",
+   "quote_ours": "It is never a finding, an audit conclusion, a fraud indicator or a control verdict."
+  },
+  {
+   "skill": "rfp-comparison-pack",
+   "category": "procurement",
+   "relation": "partial",
+   "official": "general-productivity/document-comparison",
+   "quote_official": "You load two documents, compute their differences at paragraph and word level, and present results as a human-readable change summary and/or an interactive visual diff.",
+   "quote_ours": "Read two or more supplier or bid responses and one requirements list, then return one DRAFT comparison pack: a requirement-by-supplier matrix, a gaps list per supplier, clarification questions per supplier, and neutral observations."
+  },
+  {
+   "skill": "rfp-requirements-pack",
+   "category": "procurement",
+   "relation": "neighbour",
+   "official": "finance/fsi-product-management"
+  },
+  {
+   "skill": "supplier-evaluation-matrix",
+   "category": "procurement",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "product-requirements-draft",
+   "category": "product-management",
+   "relation": "partial",
+   "official": "finance/fsi-product-management",
+   "quote_official": "Never produce fewer than 40 user stories in Requirements Mode.",
+   "quote_ours": "This agent never prioritises, estimates, approves or decides scope; priority cells stay blank or \"as stated\"."
+  },
+  {
+   "skill": "release-notes-writer",
+   "category": "product-management",
+   "relation": "partial",
+   "official": "software-engineering/release-notes-generator",
+   "quote_official": "Do not rewrite titles for style consistency.",
+   "quote_ours": "Draft each entry: reader outcome first, then what changed and where, as the item states."
+  },
+  {
+   "skill": "user-personas-builder",
+   "category": "product-management",
+   "relation": "neighbour",
+   "official": "sales/customer-voice"
+  },
+  {
+   "skill": "lessons-learned-synthesis",
+   "category": "project-management",
+   "relation": "neighbour",
+   "official": "software-engineering/incident-postmortem-writer"
+  },
+  {
+   "skill": "project-status-tracker",
+   "category": "project-management",
+   "relation": "neighbour",
+   "official": "project-management/risk-register-builder"
+  },
+  {
+   "skill": "raid-log-review",
+   "category": "project-management",
+   "relation": "partial",
+   "official": "project-management/risk-register-builder",
+   "quote_official": "Systematically identifies risks for a project or initiative across multiple categories, scores each risk using a probability \u00d7 impact matrix, assigns ownership, develops mitigation strategies and contingency plans, and produces a living risk register in spreadsheet and/or HTML format.",
+   "quote_ours": "Not for scoring or re-scoring entries, or deciding whether a risk is accepted or an issue resolved."
+  },
+  {
+   "skill": "schedule-slip-explainer",
+   "category": "project-management",
+   "relation": "partial",
+   "official": "project-management/dependency-critical-path-analyzer",
+   "quote_official": "Parses task dependency data, builds a directed acyclic graph, runs forward and backward pass computations to identify the critical path, and produces a structured report with slack values, risk assessment, and actionable recommendations.",
+   "quote_ours": "The agent re-plans nothing: no new dates, sequences, critical path, float or recovery options beyond those the notes propose, attributed."
+  },
+  {
+   "skill": "sprint-review-summary",
+   "category": "project-management",
+   "relation": "partial",
+   "official": "project-management/standup-summarizer",
+   "quote_official": "Turns raw standup notes into a structured summary of blockers, progress, and plans.",
+   "quote_ours": "Turn one sprint's board export, sprint report and notes into one DRAFT sprint review summary where every row traces to a work item identifier or a numbered fragment."
+  },
+  {
+   "skill": "stakeholder-map-builder",
+   "category": "project-management",
+   "relation": "partial",
+   "official": "sales/stakeholder-map",
+   "quote_official": "For a deal-scoped map, join Call A's Opportunity Contact Role records to Call B's account contacts by exact `Contact.Id`, never by name.",
+   "quote_ours": "Do not use for a customer account's stakeholders, use account-plan-builder instead; for a one-page brief before one meeting, use meeting-prep-onepager; for logging decisions and risks against the project, use project-status-tracker."
+  },
+  {
+   "skill": "audit-prep-pack",
+   "category": "quality-audit",
+   "relation": "partial",
+   "official": "security-compliance/compliance-automation",
+   "quote_official": "Generates draft compliance documentation, control mapping matrices, evidence collection checklists, and gap analysis reports for major regulatory and audit frameworks.",
+   "quote_ours": "The pack prepares fieldwork: it states no conformity or nonconformity, writes no finding, selects no sample and grants no access."
+  },
+  {
+   "skill": "corrective-action-tracker",
+   "category": "quality-audit",
+   "relation": "partial",
+   "official": "general-productivity/meeting-notes-to-actions",
+   "quote_official": "Processes meeting transcripts, raw notes, or audio transcriptions and produces structured outputs: decisions made, owned action items with deadlines, open questions, and a concise executive recap.",
+   "quote_ours": "Use when the user asks to build, update, consolidate, reconcile or chase a corrective action tracker, CAPA log, action log, audit follow-up list or nonconformance action register from NCRs, audit reports, action forms, minutes or an existing tracker."
+  },
+  {
+   "skill": "nonconformance-report-drafter",
+   "category": "quality-audit",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "kpi-weekly-report-writer",
+   "category": "reporting-analysis",
+   "relation": "partial",
+   "official": "finance/fpa-variance-commentary",
+   "quote_official": "Turns a table of actuals compared with {{comparison}} into variance commentary a finance reviewer can act on: what moved, why, by how much, and what is still unexplained.",
+   "quote_ours": "The skill does arithmetic and describes; it never explains a cause, forecasts or judges performance."
+  },
+  {
+   "skill": "news-monitor-digest",
+   "category": "reporting-analysis",
+   "relation": "partial",
+   "official": "legal/regulatory-change-monitor",
+   "quote_official": "Never rely solely on news commentary or third-party summaries as the primary source.",
+   "quote_ours": "Replace a manual review of a long list of blogs and news sites with one repeatable sweep driven by the user's own role, relevance criteria and source list."
+  },
+  {
+   "skill": "report-attachment-analyzer",
+   "category": "reporting-analysis",
+   "relation": "partial",
+   "official": "finance/fpa-trend-anomaly-detection",
+   "quote_official": "Works on monthly, quarterly, weekly, or daily lines from a spreadsheet, a CSV, or pasted figures, many lines at once.",
+   "quote_ours": "State lives in files the user keeps (trends.xlsx, processed-log.md, dated summaries), so every run continues where the previous one stopped."
+  },
+  {
+   "skill": "controls-gap-pack",
+   "category": "risk-ethics-compliance",
+   "relation": "partial",
+   "official": "security-compliance/compliance-automation",
+   "quote_official": "Generate draft policy documents for each control domain where gaps were identified (or for all domains if no existing docs).",
+   "quote_ours": "Break it into discrete, testable obligations, each with a reference to the passage it comes from (clause, article, section or page)."
+  },
+  {
+   "skill": "esg-report-question-pack",
+   "category": "risk-ethics-compliance",
+   "relation": "neighbour",
+   "official": "energy-utilities/carbon-footprint-calculator"
+  },
+  {
+   "skill": "green-claims-review",
+   "category": "risk-ethics-compliance",
+   "relation": "neighbour",
+   "official": "sales/selling-partner-listing-compliance"
+  },
+  {
+   "skill": "account-plan-builder",
+   "category": "sales-bd",
+   "relation": "partial",
+   "official": "sales/account-plan",
+   "quote_official": "Build or retrieve an account plan from Salesforce Account, AccountPlan, pipeline, activity, and relationship data, covering vision, priorities, competition, KPIs, and relationship risks.",
+   "quote_ours": "The agent saves, sends and updates nothing; the user performs every proposed action."
+  },
+  {
+   "skill": "deal-risk-review",
+   "category": "sales-bd",
+   "relation": "partial",
+   "official": "sales/deal-review",
+   "quote_official": "A Commit (`Forecast`) deal with any Low criterion, or with no completed buyer touch in 14d+, is not real as a Commit; say where it belongs (Best Case, Pipeline) and why.",
+   "quote_ours": "It predicts no outcome and changes no stage or forecast."
+  },
+  {
+   "skill": "discovery-call-prep",
+   "category": "sales-bd",
+   "relation": "partial",
+   "official": "sales/call-prep",
+   "quote_official": "Resolve meeting \u2192 ground \u2192 read account \u2192 (calendar + email + docs + slack searches, all in ONE turn with the SF read) \u2192 assemble brief.",
+   "quote_ours": "Give the user a brief readable in three minutes before a first or early call with a prospect: what is known and how well, what is not, which hypotheses to test, which questions to ask in what order, and which answers matter."
+  },
+  {
+   "skill": "estimate-to-sow",
+   "category": "sales-bd",
+   "relation": "partial",
+   "official": "sales/proposal-generator",
+   "quote_official": "If user hasn't discussed pricing with the prospect yet, research industry benchmarks and suggest value-based pricing at 10-20% of expected outcome value.",
+   "quote_ours": "Every scope item, deliverable and fee in the draft must trace back to a row in the estimate."
+  },
+  {
+   "skill": "lead-qualification-scorer",
+   "category": "sales-bd",
+   "relation": "partial",
+   "official": "sales/lead-triage",
+   "quote_official": "Rank the open queue on fit, intent, engagement and open commitments (not a lead score alone), then give each lead exactly one priority.",
+   "quote_ours": "The agent applies the rubric; the sales owner decides who gets called."
+  },
+  {
+   "skill": "proposal-skeleton",
+   "category": "sales-bd",
+   "relation": "partial",
+   "official": "sales/proposal-generator",
+   "quote_official": "Produce a professional DOCX proposal that is prospect-specific, correctly branded with the seller's real identity, appropriately structured for deal size, includes clear pricing, and requires one easy action from the buyer to proceed.",
+   "quote_ours": "Pricing, commercial terms, legal terms, delivery dates and named staff are always HUMAN INPUT, whatever the source."
+  },
+  {
+   "skill": "rfp-response-drafter",
+   "category": "sales-bd",
+   "relation": "partial",
+   "official": "sales/proposal-generator",
+   "quote_official": "Produce a professional DOCX proposal that is prospect-specific, correctly branded with the seller's real identity, appropriately structured for deal size, includes clear pricing, and requires one easy action from the buyer to proceed.",
+   "quote_ours": "Record every question, response-demanding requirement and mandatory form as stated, with reference, format, limit and weighting; never reword, merge or split."
+  },
+  {
+   "skill": "control-evidence-request-pack",
+   "category": "security-grc",
+   "relation": "partial",
+   "official": "security-compliance/compliance-automation",
+   "quote_official": "Generates draft compliance documentation, control mapping matrices, evidence collection checklists, and gap analysis reports for major regulatory and audit frameworks.",
+   "quote_ours": "Read one control list and one audit scope and produce one DRAFT evidence request pack: a request register with one row per in-scope control, two to four evidence examples (commonly requested) each, a proposed due date, and one request block per control owner ready to paste into an email or a tracker."
+  },
+  {
+   "skill": "data-incident-impact-brief",
+   "category": "security-grc",
+   "relation": "partial",
+   "official": "software-engineering/incident-postmortem-writer",
+   "quote_official": "A complete, blameless postmortem document saved to the workspace, containing all required sections: summary, timeline, impact assessment, root cause analysis, contributing factors, and action items with owners and due dates.",
+   "quote_ours": "Fact base only: it never determines whether the incident is a breach in law, whether notification is due, to whom or by when, and never directs containment."
+  },
+  {
+   "skill": "policy-gap-review",
+   "category": "security-grc",
+   "relation": "partial",
+   "official": "security-compliance/compliance-automation",
+   "quote_official": "Generates draft compliance documentation, control mapping matrices, evidence collection checklists, and gap analysis reports for major regulatory and audit frameworks.",
+   "quote_ours": "Read one policy and one requirement set and produce one DRAFT gap review: requirement elements with clause references, the policy clause that appears to address each, an apparent match state, and every gap as a question for the policy owner."
+  },
+  {
+   "skill": "risk-register-update",
+   "category": "security-grc",
+   "relation": "partial",
+   "official": "project-management/risk-register-builder",
+   "quote_official": "Systematically identifies risks for a project or initiative across multiple categories, scores each risk using a probability \u00d7 impact matrix, assigns ownership, develops mitigation strategies and contingency plans, and produces a living risk register in spreadsheet and/or HTML format.",
+   "quote_ours": "It never rates or re-rates a risk, never adds, closes, merges or edits a register entry, and never decides that a risk is accepted or treated."
+  },
+  {
+   "skill": "vendor-risk-screening-brief",
+   "category": "security-grc",
+   "relation": "neighbour",
+   "official": "security-compliance/compliance-automation"
+  },
+  {
+   "skill": "vendor-security-questionnaire-prefill",
+   "category": "security-grc",
+   "relation": "partial",
+   "official": "sales/find-internal-answer",
+   "quote_official": "Return the internal **source** (not a paraphrase) for a policy / approver / asset / \"who knows about\u2026\" question.",
+   "quote_ours": "Read one incoming security questionnaire and the organisation's existing answer sources and produce one DRAFT pre-filled questionnaire: one row per question with draft answer, status (Reused, Adapted, Missing or Routed), source, date, scope match, change made and confirming owner."
+  },
+  {
+   "skill": "export-review-pack",
+   "category": "trade-compliance",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "branded-deck-builder",
+   "category": "writing-communication",
+   "relation": "partial",
+   "official": "design/template-enforcer",
+   "quote_official": "Reads a brand guide or style reference, extracts design tokens (colors, fonts, spacing, tone rules, logo usage), then applies those constraints to a target document.",
+   "quote_ours": "The skill returns three artefacts: the approved outline, a DRAFT deck specification to build slide by slide in the template, and a brand compliance report."
+  },
+  {
+   "skill": "claims-evidence-map",
+   "category": "writing-communication",
+   "relation": "partial",
+   "official": "general-productivity/second-opinion",
+   "quote_official": "Produce a peer-validated council verdict (APPROVE / REVISE / REJECT) with findings classified into Confirmed, Contested, and Singleton tiers, so the user receives actionable, cross-checked feedback rather than a single model's opinion.",
+   "quote_ours": "The skill does not decide whether a claim is true; it records the support that exists in the material given and names what is missing."
+  },
+  {
+   "skill": "document-accessibility-check",
+   "category": "writing-communication",
+   "relation": "none",
+   "official": ""
+  },
+  {
+   "skill": "weekly-status-update-writer",
+   "category": "writing-communication",
+   "relation": "partial",
+   "official": "project-management/standup-summarizer",
+   "quote_official": "Turns raw standup notes into a structured summary of blockers, progress, and plans.",
+   "quote_ours": "Produce one DRAFT weekly status update from what the user finished, is working on, cannot progress, plans next and needs from others."
+  },
+  {
+   "skill": "write-like-me",
+   "category": "writing-communication",
+   "relation": "partial",
+   "official": "sales/voice-profile",
+   "quote_official": "Extract your real writing patterns from sent email \u2192 a pasteable Voice & Messaging profile (draft-outreach and inbox-sweep reuse it).",
+   "quote_ours": "DRAFT applies that profile to any requested email or document."
+  }
+ ]
+}

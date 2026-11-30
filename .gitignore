@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Sync conflict duplicates. The Desktop is synced, and any tool that rewrites
+# a tree can make the sync daemon spawn "SKILL 2.md" next to "SKILL.md".
+* 2.md
+* 2.py
+* 2.json
+* 2.txt
+* 2.zip
+
+# scratch
+.verify-tmp/
+build/
+tools/.safety-register.lock
+tools/safety-register.json.tmp
