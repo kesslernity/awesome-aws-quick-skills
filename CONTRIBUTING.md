@@ -24,6 +24,24 @@ Three checks stop `tools/generate.py` before it writes anything. Each one tells 
 - **A file the generator does not carry.** It carries `SKILL.md` and the files directly under `references/`, and it leaves out the `README.md` of each source skill on purpose (the count is in `MANIFEST.json`). A sub-folder of `references/`, a `scripts/` folder or a hidden file in a source skill stops the run and is named in the message. `.DS_Store`, the file macOS Finder writes, is also ignored and does not stop the run. Move the file, or teach the generator to carry it.
 - **An override that matches nothing.** An `overrides/<name>/` folder whose name is not a generated skill, or a file in it that the generator does not read, stops the run. A `.DS_Store` file is ignored here too. A typo in a folder name would otherwise be a correction that never ships.
 
+## What the generator changes
+
+The generator changes four things and records all of them in `MANIFEST.json`, with a hash per skill:
+
+1. **Front matter.** It adds `display_name`, taken from the first heading of the skill's own body.
+2. **Vendor terms.** One rule, not a list of substrings: the phrase "declarative agent" or "declarative agents" becomes "agent" or "agents".
+   - It is matched in any letter case, across a line break and on word boundaries.
+   - It is never matched inside inline code or a fenced code block.
+   - A capital first letter is kept, and "a declarative agent" becomes "an agent".
+   - If the phrase is still present anywhere outside code after the rewrite, for example inside a hyphenated compound, the run stops and writes nothing.
+   - The skills the rule rewrites are listed in `MANIFEST.json`, and the rule text is there under `term_map`.
+3. **Exclusions.** A source skill can be left out, with the reason in the manifest. `skill-file-reviewer` is: its subject is the skill file format itself and its rule set describes another runtime. The README gives the count. A clause that sends the reader to a skill that is left out (", use skill-file-reviewer instead") is dropped from every text taken from the source, and the manifest counts the clauses dropped for each skill. If the name is still present in any text that would ship, the run stops and writes nothing.
+4. **Archives.** One zip per skill, the folder as its top-level entry, stored with pinned timestamps so a rebuild is byte identical.
+
+It also fills the figures of the README (the number of skills shown, the list of skills by area of work, the source commit, the largest skill, the names shared with AWS's catalog) between comment markers, so that no figure there is typed by hand.
+
+The list of skills is written for the person who will use one. A row shows the title of the skill (its `display_name`), linked to the text of the skill, then the first sentence of its description, stopped at a colon when it has one and never cut in the middle of a phrase, then a link that downloads the zip in one click. An index of the areas of work stands above the first table.
+
 ## The loop
 
 ```bash

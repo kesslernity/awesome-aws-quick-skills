@@ -166,14 +166,20 @@ class Fixture:
         m = re.search(r"<!-- %s:start -->(.*?)<!-- %s:end -->" % (key, key), self.out("README.md"), re.S)
         return m.group(1) if m else None
 
+    def table_row(self, category, name):
+        """One row of the README directory table: (title shown, 'What it does' cell, download address)."""
+        pat = re.compile(r"^\| \[(.*)\]\(skills/%s/%s/SKILL\.md\) \| (.*) \| \[Download\]\((\S+)\) \|$"
+                         % (re.escape(category), re.escape(name)))
+        for line in (self.marker("skill-directory") or "").splitlines():
+            m = pat.match(line)
+            if m:
+                return m.groups()
+        return None
+
     def table_cell(self, category, name):
         """The 'What it does' cell of one row of the README directory table."""
-        head = "| [`%s`](skills/%s/%s/) | " % (name, category, name)
-        tail = " | [zip](dist/skills/%s.zip) |" % name
-        for line in (self.marker("skill-directory") or "").splitlines():
-            if line.startswith(head) and line.endswith(tail):
-                return line[len(head):len(line) - len(tail)]
-        return None
+        row = self.table_row(category, name)
+        return row[1] if row else None
 
     def wrote_nothing(self):
         return not any((self.tgt / p).exists() for p in ("skills", "dist", "MANIFEST.json"))
@@ -215,6 +221,12 @@ class Ctx:
 REGISTRY = (
     "happy path",
     "excluded skill is left out and counted",
+    "exclusion: a pointer to the excluded skill is dropped from the description",
+    "exclusion: a pointer in the body is dropped",
+    "exclusion: a pointer in a reference file is dropped, with backticks",
+    "exclusion: the manifest counts the pointers dropped",
+    "exclusion: another mention of the excluded skill stops the run",
+    "exclusion: a longer name that holds the excluded name is not a mention",
     "references sub-folder stops the run",
     "scripts file stops the run",
     "hidden file in references stops the run",
@@ -255,8 +267,8 @@ REGISTRY = (
     "skill folder renamed by letter case converges",
     "one-liner: ends at the first sentence",
     "one-liner: cut before Use when",
-    "one-liner: falls back to the first colon",
-    "one-liner: a long description is cut at a word",
+    "one-liner: stops at the first colon",
+    "one-liner: a long description is kept whole",
     "one-liner: a pipe is escaped in the table",
     "term: with an article, split across one line break",
     "term: the article on the line before the phrase",
@@ -300,9 +312,17 @@ REGISTRY = (
     "dirty: a new skill that was never committed is recorded",
     "dirty: a change outside skills is not recorded",
     "source without git is recorded as unknown",
-    "one-liner: a first sentence past the limit is cut at a word",
-    "one-liner: a colon past 200 characters is not used",
+    "one-liner: a long first sentence is kept whole",
+    "one-liner: a late colon still ends the line",
     "one-liner: a closing full stop is not doubled",
+    "one-liner: a colon inside brackets does not end the line",
+    "one-liner: a colon with no space after it does not end the line",
+    "one-liner: a colon after the first sentence is not used",
+    "directory: a row names the skill, links to its text and to a direct download",
+    "directory: an index of the areas stands above the first table",
+    "directory: an index link drops punctuation as GitHub does",
+    "directory: rows follow the order of the names shown",
+    "directory: the order of rows ignores letter case",
     "count: 1 skill is shown as 1",
     "count: 9 skills are shown as 9",
     "count: 10 skills are shown as 10+",
@@ -851,6 +871,82 @@ def case_skill(ctx):
     converged(ctx, fx, "skills/finance", "alpha-skill")
 
 
+# ------------------------------------------------------------------ pointers to a skill that is left out
+#
+# A text that ships must not send its reader to a skill this collection does not hold. The clause
+# ", use <name> instead" is dropped. Any other mention of the name stops the run.
+
+POINTER_DESC = "Sorts the inbox by sender. Do not use to review one file, use skill-file-reviewer instead. Use when asked."
+POINTER_BODY = "# Gamma Skill\n\nDo not use to review one file, use skill-file-reviewer instead.\n"
+GAMMA = "skills/meetings/gamma-skill/SKILL.md"
+
+
+def gamma_front(fx):
+    """The front matter of the generated gamma-skill, or {} when the run wrote nothing."""
+    if not (fx.tgt / GAMMA).is_file():
+        return {}
+    return yaml.safe_load(fx.out(GAMMA).split("\n---", 1)[0][4:])
+
+
+@case("exclusion: a pointer to the excluded skill is dropped from the description")
+def pointer_description(ctx):
+    # Proves a description does not send its reader to a skill this collection leaves out.
+    fx = Fixture(ctx, {GAMMA: skill("gamma-skill", POINTER_DESC)})
+    ctx.ok_run(fx)
+    got = gamma_front(fx).get("description")
+    ctx.check(got == "Sorts the inbox by sender. Do not use to review one file. Use when asked.",
+              "the description should lose the clause and nothing else, it is %r" % got)
+
+
+@case("exclusion: a pointer in the body is dropped")
+def pointer_body(ctx):
+    # Proves the rule reaches the body of the skill.
+    fx = Fixture(ctx, {GAMMA: skill("gamma-skill", body=POINTER_BODY)})
+    ctx.ok_run(fx)
+    text = fx.out(GAMMA) if (fx.tgt / GAMMA).is_file() else ""
+    ctx.check(text.endswith("# Gamma Skill\n\nDo not use to review one file.\n"),
+              "the body should lose the clause and nothing else, the file ends with %r" % text[-90:])
+
+
+@case("exclusion: a pointer in a reference file is dropped, with backticks")
+def pointer_reference(ctx):
+    # Proves the rule reaches the files under references/, and takes a name written in backticks.
+    fx = Fixture(ctx, {GAMMA: skill("gamma-skill"),
+                       "skills/meetings/gamma-skill/references/notes.md":
+                           "# Notes\n\nDo not review one file here, use `skill-file-reviewer` instead.\n"})
+    ctx.ok_run(fx)
+    ref = fx.tgt / "skills/meetings/gamma-skill/references/notes.md"
+    got = ref.read_text(encoding="utf-8") if ref.is_file() else ""
+    ctx.check(got == "# Notes\n\nDo not review one file here.\n", "the reference file should lose the clause:\n" + got)
+
+
+@case("exclusion: the manifest counts the pointers dropped")
+def pointer_count(ctx):
+    # Proves the manifest says how many clauses were dropped, per skill, and 0 where there was none.
+    fx = Fixture(ctx, {GAMMA: skill("gamma-skill", POINTER_DESC, body=POINTER_BODY)})
+    ctx.ok_run(fx)
+    if not (fx.tgt / "MANIFEST.json").is_file():
+        return
+    got = [fx.record(n).get("excluded_pointers_dropped") for n in ("gamma-skill", "alpha-skill")]
+    ctx.check(got == [2, 0], "gamma-skill should count 2 and alpha-skill 0, the manifest has %s" % got)
+
+
+@case("exclusion: another mention of the excluded skill stops the run")
+def pointer_other_mention(ctx):
+    # Proves a mention that is not the clause is never shipped and never dropped in silence.
+    fx = Fixture(ctx, {GAMMA: skill("gamma-skill", body="# Gamma Skill\n\nSee skill-file-reviewer for the rules.\n")})
+    ctx.stops(fx, STOP, "left out of this collection", "gamma-skill: SKILL.md", "skill-file-reviewer")
+
+
+@case("exclusion: a longer name that holds the excluded name is not a mention")
+def pointer_longer_name(ctx):
+    # Proves the name is matched as a whole word, so another skill's longer name does not stop the run.
+    fx = Fixture(ctx, {GAMMA: skill("gamma-skill", body="# Gamma Skill\n\nKeep the my-skill-file-reviewer-notes folder.\n")})
+    ctx.ok_run(fx)
+    text = fx.out(GAMMA) if (fx.tgt / GAMMA).is_file() else ""
+    ctx.check("my-skill-file-reviewer-notes" in text, "the longer name should ship as it is, the file ends with %r" % text[-90:])
+
+
 # ------------------------------------------------------------------ the README one-liner
 
 def one_liner_cell(ctx, description):
@@ -873,19 +969,19 @@ def one_liner_use_when(ctx):
     ctx.check(cell == "Sorts the inbox by sender.", "the cell should stop before Use when, it is %r" % cell)
 
 
-@case("one-liner: falls back to the first colon")
+@case("one-liner: stops at the first colon")
 def one_liner_colon(ctx):
-    # Proves the first colon ends the line when there is no sentence end.
+    # Proves the first colon ends the line: what follows it is the detail of the result.
     cell = one_liner_cell(ctx, "Runs three checks: ledger totals, bank lines and open items")
     ctx.check(cell == "Runs three checks.", "the cell should stop at the colon, it is %r" % cell)
 
 
-@case("one-liner: a long description is cut at a word")
+@case("one-liner: a long description is kept whole")
 def one_liner_long(ctx):
-    # Proves a description with no early end is cut at a word before 240 characters.
+    # Proves a description with no early end is never cut in the middle: a reader sees no half sentence.
     description = " ".join(["ledger"] * 50)
     cell = one_liner_cell(ctx, description)
-    ctx.check(cell == " ".join(["ledger"] * 34) + " ...", "the cell should be 34 whole words and three dots, it is %r" % cell)
+    ctx.check(cell == description + ".", "the cell should be the 50 words and a full stop, it is %r" % cell)
 
 
 @case("one-liner: a pipe is escaped in the table")
@@ -1340,22 +1436,21 @@ def source_without_git(ctx):
 
 # ------------------------------------------------------------------ more forms of the one-liner
 
-@case("one-liner: a first sentence past the limit is cut at a word")
+@case("one-liner: a long first sentence is kept whole")
 def one_liner_long_sentence(ctx):
-    # Proves a sentence end is used only within 240 characters: a longer first sentence is cut.
-    description = " ".join(["ledger"] * 60) + ". Then it lists the gaps. Use when closing."
-    cell = one_liner_cell(ctx, description)
-    ctx.check(cell == " ".join(["ledger"] * 34) + " ...",
-              "the cell should be 34 whole words and three dots (241 characters), it is %s characters: %r"
-              % (len(cell or ""), cell))
+    # Proves the first sentence is used whatever its length, and that it is the first sentence only.
+    first = " ".join(["ledger"] * 60) + "."
+    cell = one_liner_cell(ctx, first + " Then it lists the gaps. Use when closing.")
+    ctx.check(cell == first, "the cell should be the 60 words of the first sentence (%s characters), it is "
+              "%s characters: %r" % (len(first), len(cell or ""), cell))
 
 
-@case("one-liner: a colon past 200 characters is not used")
+@case("one-liner: a late colon still ends the line")
 def one_liner_late_colon(ctx):
-    # Proves the colon fallback has its own limit, so a late colon does not end the line.
-    text = " ".join(["ledger"] * 30) + ": totals"
-    cell = one_liner_cell(ctx, text)
-    ctx.check(cell == text + ".", "the cell should be the whole text and a full stop, it is %r" % cell)
+    # Proves the colon ends the line at any distance: there is no limit to forget.
+    words = " ".join(["ledger"] * 30)
+    cell = one_liner_cell(ctx, words + ": totals")
+    ctx.check(cell == words + ".", "the cell should stop at the colon, it is %r" % cell)
 
 
 @case("one-liner: a closing full stop is not doubled")
@@ -1363,6 +1458,97 @@ def one_liner_full_stop(ctx):
     # Proves a description that already ends with a full stop gets no second one.
     cell = one_liner_cell(ctx, "Sorts the inbox by sender.")
     ctx.check(cell == "Sorts the inbox by sender.", "the cell should end with one full stop, it is %r" % cell)
+
+
+@case("one-liner: a colon inside brackets does not end the line")
+def one_liner_bracket_colon(ctx):
+    # Proves a colon inside brackets is not an end: a cut there would leave a bracket open.
+    text = "Sorts the inbox (rule: by sender) into folders"
+    cell = one_liner_cell(ctx, text)
+    ctx.check(cell == text + ".", "the cell should be the whole text and a full stop, it is %r" % cell)
+
+
+@case("one-liner: a colon with no space after it does not end the line")
+def one_liner_time_colon(ctx):
+    # Proves a colon inside a time or a ratio is not an end.
+    text = "Books the 10:30 slot for the review"
+    cell = one_liner_cell(ctx, text)
+    ctx.check(cell == text + ".", "the cell should be the whole text and a full stop, it is %r" % cell)
+
+
+@case("one-liner: a colon after the first sentence is not used")
+def one_liner_colon_after_sentence(ctx):
+    # Proves the sentence is cut first and the colon is looked for inside it only.
+    cell = one_liner_cell(ctx, "Sorts the inbox. Then it lists three things: senders, dates and sizes.")
+    ctx.check(cell == "Sorts the inbox.", "the cell should be the first sentence, it is %r" % cell)
+
+
+# ------------------------------------------------------------------ the directory a reader uses
+#
+# The list of skills in the README is read by people who will upload one skill and write no code.
+# A row shows the title AWS Quick shows, links it to the text of the skill, and gives a link that
+# saves the zip in one click. An index of the areas of work stands above the first table.
+
+DOWNLOAD = "https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/%s.zip"
+
+
+@case("directory: a row names the skill, links to its text and to a direct download")
+def directory_row(ctx):
+    # Proves the row carries the display name, a link to SKILL.md and the address that downloads the zip.
+    fx = Fixture(ctx)
+    ctx.ok_run(fx)
+    row = fx.table_row("finance", "alpha-skill")
+    if not ctx.check(row is not None, "the row of alpha-skill should link to skills/finance/alpha-skill/SKILL.md "
+                     "and end with a Download link, the directory is:\n%s" % fx.marker("skill-directory")):
+        return
+    ctx.check(row[0] == "Alpha Skill", "the row should show the display name, it shows %r" % row[0])
+    ctx.check(row[2] == DOWNLOAD % "alpha-skill", "the Download link should be the direct address, it is %r" % row[2])
+
+
+@case("directory: an index of the areas stands above the first table")
+def directory_index(ctx):
+    # Proves a reader gets one line of links to the areas before the first table.
+    fx = Fixture(ctx)
+    ctx.ok_run(fx)
+    lines = [l for l in (fx.marker("skill-directory") or "").splitlines() if l.strip()]
+    want = "Jump to: [Finance (1)](#finance-1) · [Meetings (1)](#meetings-1)"
+    ctx.check(bool(lines) and lines[0] == want, "the first line of the directory should be %r, it is %r"
+              % (want, lines[0] if lines else None))
+
+
+@case("directory: an index link drops punctuation as GitHub does")
+def directory_anchor(ctx):
+    # Proves the address of a heading with a comma, an ampersand and brackets is the one GitHub gives it.
+    fx = Fixture(ctx, {"skills/engineering-pfd-to-pid/delta-skill/SKILL.md": skill("delta-skill")})
+    ctx.ok_run(fx)
+    want = "[Engineering, process diagrams (PFD to P&ID) (1)](#engineering-process-diagrams-pfd-to-pid-1)"
+    text = fx.marker("skill-directory") or ""
+    ctx.check(want in text, "the index should hold %r, its first lines are:\n%s" % (want, text[:400]))
+
+
+def row_order(ctx, fx, first, second):
+    """Both rows are in the meetings table and the first stands above the second."""
+    ctx.ok_run(fx)
+    lines = (fx.marker("skill-directory") or "").splitlines()
+    at = [[i for i, l in enumerate(lines) if "skills/meetings/%s/SKILL.md" % n in l] for n in (first, second)]
+    if not ctx.check(len(at[0]) == 1 and len(at[1]) == 1, "each of %s and %s should have one row, found %s"
+                     % (first, second, at)):
+        return
+    ctx.check(at[0][0] < at[1][0], "%s should stand above %s, the rows are at lines %s" % (first, second, at))
+
+
+@case("directory: rows follow the order of the names shown")
+def directory_order(ctx):
+    # Proves rows are sorted by the title a reader sees, not by the folder name.
+    fx = Fixture(ctx, {"skills/meetings/aaa-skill/SKILL.md": skill("aaa-skill", body="# Zulu notes\n\nBody text.\n")})
+    row_order(ctx, fx, "beta-skill", "aaa-skill")
+
+
+@case("directory: the order of rows ignores letter case")
+def directory_order_case(ctx):
+    # Proves a title that starts with a small letter is not sent below every capital.
+    fx = Fixture(ctx, {"skills/meetings/zzz-skill/SKILL.md": skill("zzz-skill", body="# apple pack\n\nBody text.\n")})
+    row_order(ctx, fx, "zzz-skill", "beta-skill")
 
 
 # ------------------------------------------------------------------ the count a reader is shown
@@ -2001,11 +2187,70 @@ MUTATIONS = [
     ("Use when no longer cut",
      'description.split(" Use when")[0]', 'description.split(" Use when?")[0]',
      ("one-liner: cut before Use when",)),
-    ("colon fallback removed",
-     "if 0 < colon <= soft:", "if False:", ("one-liner: falls back to the first colon",)),
-    ("long description no longer cut",
-     'return text[:text.rfind(" ", 0, hard)].rstrip(",;:") + " ..."', "return text",
-     ("one-liner: a long description is cut at a word",)),
+    ("pointer no longer dropped from the description",
+     "desc, d_dropped = drop_pointers(desc)", "d_dropped = 0",
+     ("exclusion: a pointer to the excluded skill is dropped from the description",
+      "exclusion: the manifest counts the pointers dropped")),
+    ("pointer no longer dropped from the body",
+     "body, b_dropped = drop_pointers(body)", "b_dropped = 0",
+     ("exclusion: a pointer in the body is dropped", "exclusion: the manifest counts the pointers dropped")),
+    ("pointer no longer dropped from a reference file",
+     "text, r_dropped = drop_pointers(text)", "r_dropped = 0",
+     ("exclusion: a pointer in a reference file is dropped, with backticks",)),
+    ("pointer in backticks no longer matched",
+     'rf",\\s+use\\s+`?(?:{_EXCLUDED})`?\\s+instead"', 'rf",\\s+use\\s+(?:{_EXCLUDED})\\s+instead"',
+     ("exclusion: a pointer in a reference file is dropped, with backticks",)),
+    ("pointers dropped not counted",
+     '"excluded_pointers_dropped": dropped,', '"excluded_pointers_dropped": 0,',
+     ("exclusion: the manifest counts the pointers dropped",)),
+    ("mention of an excluded skill no longer stops the run",
+     "    if named:\n", "    if False:\n",
+     ("exclusion: another mention of the excluded skill stops the run",)),
+    ("stop for a mention of an excluded skill no longer starts with STOP",
+     'sys.exit("STOP, nothing written. A skill that is left out', 'sys.exit("A skill that is left out',
+     ("exclusion: another mention of the excluded skill stops the run",)),
+    ("excluded name matched inside a longer name",
+     'rf"(?<![a-z0-9-])(?:{_EXCLUDED})(?![a-z0-9-])"', 'rf"(?:{_EXCLUDED})"',
+     ("exclusion: a longer name that holds the excluded name is not a mention",)),
+    ("colon no longer ends the line",
+     'elif ch == ":" and depth == 0 and text[i + 1:i + 2] == " ":', "elif False:",
+     ("one-liner: stops at the first colon", "one-liner: a late colon still ends the line")),
+    ("a long line is cut again",
+     'return text if text.endswith(".") else text + "."',
+     'return text[:200] if text.endswith(".") else text[:200] + "."',
+     ("one-liner: a long description is kept whole", "one-liner: a long first sentence is kept whole")),
+    ("first sentence no longer cut",
+     "if stop and stop.start() > 0:", "if False:",
+     ("one-liner: ends at the first sentence", "one-liner: a long first sentence is kept whole",
+      "one-liner: a colon after the first sentence is not used")),
+    ("colon inside brackets ends the line",
+     'elif ch == ":" and depth == 0 and text[i + 1:i + 2] == " ":', 'elif ch == ":" and text[i + 1:i + 2] == " ":',
+     ("one-liner: a colon inside brackets does not end the line",)),
+    ("colon with no space after it ends the line",
+     'elif ch == ":" and depth == 0 and text[i + 1:i + 2] == " ":', 'elif ch == ":" and depth == 0:',
+     ("one-liner: a colon with no space after it does not end the line",)),
+    ("download link relative again",
+     """f"[Download]({DOWNLOAD_BASE}{r['name']}.zip) |")""", """f"[Download](dist/skills/{r['name']}.zip) |")""",
+     ("directory: a row names the skill, links to its text and to a direct download",)),
+    ("row shows the folder name",
+     "[{table_text(r['display_name'])}]", "[{table_text(r['name'])}]",
+     ("directory: a row names the skill, links to its text and to a direct download",)),
+    ("title links to the folder",
+     """{r['name']}/SKILL.md) | \"""", """{r['name']}/) | \"""",
+     ("directory: a row names the skill, links to its text and to a direct download",)),
+    ("index of the areas removed",
+     """lines = ["", "Jump to: " + " · ".join(f"[{titles[c]}](#{anchor(titles[c])})" for c in cats)]""", "lines = []",
+     ("directory: an index of the areas stands above the first table",
+      "directory: an index link drops punctuation as GitHub does")),
+    ("index link keeps punctuation",
+     'if ch.isalnum() or ch in " -_"', "if True",
+     ("directory: an index link drops punctuation as GitHub does",)),
+    ("rows sorted by folder name",
+     'key=lambda r: r["display_name"].lower()', 'key=lambda r: r["name"]',
+     ("directory: rows follow the order of the names shown",)),
+    ("letter case decides the order of rows",
+     'key=lambda r: r["display_name"].lower()', 'key=lambda r: r["display_name"]',
+     ("directory: the order of rows ignores letter case",)),
     ("pipe no longer escaped",
      '.replace("|", "\\\\|")', "", ("one-liner: a pipe is escaped in the table",)),
     # ---- one mutation per form. M1 to M8 are the changes an independent agent made
@@ -2169,11 +2414,6 @@ MUTATIONS = [
     ("source without git recorded as clean",
      "dirty = None if status is None else bool(status.strip())", 'dirty = bool((status or "").strip())',
      ("source without git is recorded as unknown",)),
-    ("M7 sentence end used at any distance",
-     "if stop and 0 < stop.start() <= hard:", "if stop:",
-     ("one-liner: a first sentence past the limit is cut at a word",)),
-    ("colon used at any distance",
-     "if 0 < colon <= soft:", "if 0 < colon:", ("one-liner: a colon past 200 characters is not used",)),
     ("closing full stop doubled",
      'return text if text.endswith(".") else text + "."', 'return text + "."',
      ("one-liner: a closing full stop is not doubled",)),

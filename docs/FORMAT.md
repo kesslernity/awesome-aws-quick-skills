@@ -1,6 +1,6 @@
 # The AWS Quick skill format, and where each rule comes from
 
-This page gives the source of the format rules `tools/verify.py` enforces and of everything the README states about the format. Each rule names its source and the day it was read. No rule here comes from a run, and the rows that are our own choice say so. The full list of what the checker reports is the script itself. The first runs, made in the web browser on 30 November 2026, are in [TESTING.md](TESTING.md). Where one of them bears on a rule, a note below the rule's table or list says so.
+This page gives the source of the format rules `tools/verify.py` enforces and of everything [INSTALL.md](INSTALL.md) states about the format. Each rule names its source and the day it was read. No rule here comes from a run, and the rows that are our own choice say so. The full list of what the checker reports is the script itself. The first runs, made in the web browser on 30 November 2026, are in [TESTING.md](TESTING.md). Where one of them bears on a rule, a note below the rule's table or list says so.
 
 Sources, short names used in the tables:
 

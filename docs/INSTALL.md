@@ -6,7 +6,7 @@ You need permission to use skills. An administrator can restrict skills through 
 
 ## From the archive
 
-1. Download `dist/skills/<name>.zip` from this repository. The archive holds one folder, named after the skill, with `SKILL.md` at its root.
+1. Download the skill's zip: use the **Download** link on its line in the [README](../README.md#skills-by-area-of-work). The file is `dist/skills/<name>.zip` of this repository. The archive holds one folder, named after the skill, with `SKILL.md` at its root. If your computer unpacks the zip by itself, keep the folder and use the route "From the folder" below.
 2. In AWS Quick, open the **Skills** page. In the web browser on 30 November 2026 it was the **Skills** tab under **Customize**.
 3. Choose **Create**, and then choose **From file**.
 4. Select the `.zip` file.
@@ -14,9 +14,9 @@ You need permission to use skills. An administrator can restrict skills through 
 
 ## From the folder
 
-1. Clone this repository, or download it and unzip it.
+1. Clone this repository, or download it and unzip it, or use the folder your computer made from one skill's zip.
 2. On the **Skills** page, choose **Create**, and then choose **From folder**.
-3. Select `skills/<category>/<name>/`. Select the skill's own folder, not the category above it.
+3. Select the skill's own folder: `skills/<category>/<name>/` in the repository, or the folder your computer made from the zip. It is the folder that holds `SKILL.md`, not the category above it.
 4. Review the skill, and then save it.
 
 ## From the single file
@@ -51,6 +51,22 @@ On 30 November 2026 we imported skills in the web browser, on a free trial accou
 - Automatically: AWS Quick loads a skill when your request matches its description. Our runs used this route: for example, "CFO review for this file" loaded `cfo-reviewer`.
 - In our runs the answer did not say which skill ran. On 30 November 2026, in the web browser, the only line above the answer of our first probe read "Checked context". Above the answer of a probe that ran a web search it read "Searched the web, Checked context". Neither line names a skill.
 - **Try it**, from the detail panel.
+
+## Good to know before you upload
+
+Each point is read from AWS's documentation or from AWS's own skill catalog, with the date it was read. None rests on our runs. The runs of 30 November 2026 are consistent with the first one: `cfo-reviewer` loaded in the web browser on the request "CFO review for this file", which does not give its exact name. `meeting-minutes-writer` loaded on a typed request whose words were not recorded. Asking by exact name has not been tried. Sources are in [FORMAT.md](FORMAT.md).
+
+**AWS Quick finds a skill by its name and description, and reads the instructions only when your request matches or you name the skill.** So when you do not name the skill, its name and description are all the agent has to match your request against. A description that does not say when to use the skill leaves it little beyond the name. Every description here says when.
+
+**The opening block has four rules, and AWS's format reference says breaking one raises no error.** Line 1 is exactly `---`. A line that is exactly `---` closes the block. One key per line, starting in the first column. No `#` in front of a key. `tools/verify.py` checks all four. None of the four has been broken in the product here.
+
+**Three keys are treated as required by AWS's packaging checker:** `name`, `display_name` and `description`. The name is lowercase letters, digits and single hyphens, and it must match the folder name.
+
+**An agent can use all your skills until you give it a list.** Add specific skills to an agent and it is limited to those. Remove them and it can use all of them again.
+
+**A skill points to its tools and does not contain them.** AWS's guide says tools are defined separately, as connectors or built-in capabilities. It does not say what the person you share a skill with needs, so check that they have the same connectors. No skill in this repository is written to need a connector: each one takes a file the user attaches or text the user pastes, and some can also read a source the agent can already reach. That is read from the skill texts, and only two skills have been run. One, `sharepoint-review-sweeper`, is about a SharePoint library and takes an export of its listing.
+
+**Some skill names here are also names in AWS's official catalog.** The README lists them. What AWS Quick does when both are installed has not been tested. `tools/verify.py` warns on each. The list of official names it compares against is `tools/official-skill-names.txt`, taken on 30 November 2026 from the catalog at commit `2d31578` (dated 25 November 2026).
 
 ## Limits that apply
 

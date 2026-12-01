@@ -16,7 +16,9 @@ What the generator changes, and nothing else:
      heading that becomes display_name included) and reference files. One
      phrase, outside code. The run stops if the phrase survives anywhere.
   3. Exclusions. A skill whose subject is another runtime's file format is
-     left out, and MANIFEST.json says which and why.
+     left out, and MANIFEST.json says which and why. A clause that sends the
+     reader to it (", use <name> instead") is dropped from every text that
+     ships, and the run stops if the name is still there after that.
   4. Overrides. overrides/<name>/ can replace a description, patch a body or
      replace a reference file. Empty today. An override that matches nothing
      stops the run, so a typo in a folder or file name cannot hide.
@@ -117,12 +119,23 @@ EXCLUDE = {
     ),
 }
 
+# A text that ships must not send its reader to a skill this collection leaves out. The source
+# texts say "..., use skill-file-reviewer instead". POINTER is that clause for any excluded name,
+# with or without backticks around the name: drop_pointers() removes it. EXCLUDED_NAME is the
+# name anywhere else, as a whole word: it has no mechanical rewrite, so the run stops and says where.
+_EXCLUDED = "|".join(re.escape(n) for n in sorted(EXCLUDE))
+POINTER = re.compile(rf",\s+use\s+`?(?:{_EXCLUDED})`?\s+instead")
+EXCLUDED_NAME = re.compile(rf"(?<![a-z0-9-])(?:{_EXCLUDED})(?![a-z0-9-])")
+
 FM_BOUNDARY = re.compile(r"^-{3}\s*$", re.MULTILINE)
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")   # the pattern AWS's package_skill.py enforces
 NAME_MAX = 64
 DESC_MAX = 1024                                     # Agent Skills specification
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 JUNK = ".DS_Store"                                  # Finder writes it anywhere; never content
+# A link to a file inside the repository opens GitHub's page for that file, with one more
+# click to get it. This address saves the zip in one click, from any page that quotes the row.
+DOWNLOAD_BASE = "https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/"
 
 CATEGORY_TITLES = {
     "customer-support": "Customer support",
@@ -132,8 +145,8 @@ CATEGORY_TITLES = {
     "data-privacy": "Data privacy",
     "email-inbox": "Email and inbox",
     "engineering-document-control": "Engineering document control",
-    "engineering-pfd-to-pid": "Engineering, PFD to P&ID",
-    "executive": "Executive",
+    "engineering-pfd-to-pid": "Engineering, process diagrams (PFD to P&ID)",
+    "executive": "Executive office",
     "executive-review": "Executive review",
     "finance": "Finance",
     "hr-people": "HR and people",
@@ -142,7 +155,7 @@ CATEGORY_TITLES = {
     "legal-contracts": "Legal and contracts",
     "marketing-communications": "Marketing and communications",
     "meetings": "Meetings",
-    "meta-skills": "Meta skills",
+    "meta-skills": "Working with agents and skills",
     "operations": "Operations",
     "procurement": "Procurement",
     "product-management": "Product management",
@@ -151,7 +164,7 @@ CATEGORY_TITLES = {
     "reporting-analysis": "Reporting and analysis",
     "risk-ethics-compliance": "Risk, ethics and compliance",
     "sales-bd": "Sales and business development",
-    "security-grc": "Security and GRC",
+    "security-grc": "Security, governance and risk",
     "trade-compliance": "Trade compliance",
     "writing-communication": "Writing and communication",
 }
@@ -253,6 +266,11 @@ def leftover_hits(text):
 def leftover_terms(text):
     """Occurrences of the vendor phrase outside code, compounds included."""
     return [phrase for _, phrase in leftover_hits(text)]
+
+
+def drop_pointers(text):
+    """The text without ', use <excluded skill> instead', and how many clauses were dropped."""
+    return POINTER.subn("", text)
 
 
 def decode_text(data):
@@ -361,42 +379,67 @@ def fill_markers(text, blocks):
 SENTENCE_END = re.compile(r"\.(?= [A-Z])")
 
 
-def one_liner(description, soft=200, hard=240):
-    """The first sentence of a description, for the directory table.
+def one_liner(description):
+    """The line of the directory table: the first sentence of a description,
+    stopped at its first colon.
 
-    A sentence ends at a full stop followed by a space and an uppercase letter.
-    A full stop followed by a lowercase letter or a digit (v1.2, e.g. for) is
-    not an end. The first colon is used only when no sentence end is in reach.
+    The text before " Use when", then its first sentence. A sentence ends at a
+    full stop followed by a space and an uppercase letter. A full stop followed
+    by a lowercase letter or a digit (v1.2, e.g. for) is not an end. If that
+    sentence holds a colon followed by a space, outside brackets, the line
+    stops there and is closed with a full stop: what follows a colon in these
+    descriptions is the detail of the result. Nothing is ever cut in the middle
+    of a phrase, so a reader is never shown a line that breaks off.
     """
     text = description.split(" Use when")[0].strip()
     stop = SENTENCE_END.search(text)
-    if stop and 0 < stop.start() <= hard:
-        return text[:stop.start() + 1]
-    colon = text.find(": ")
-    if 0 < colon <= soft:
-        return text[:colon] + "."
-    if len(text) <= hard:
-        return text if text.endswith(".") else text + "."
-    return text[:text.rfind(" ", 0, hard)].rstrip(",;:") + " ..."
+    if stop and stop.start() > 0:
+        text = text[:stop.start() + 1]
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0 and text[i + 1:i + 2] == " ":
+            return text[:i] + "."
+    return text if text.endswith(".") else text + "."
+
+
+def anchor(heading):
+    """The address GitHub gives a heading: lower case, punctuation dropped, spaces to hyphens."""
+    return "".join(ch for ch in heading.lower() if ch.isalnum() or ch in " -_").replace(" ", "-")
+
+
+def table_text(text):
+    """Text that cannot break a row of a Markdown table."""
+    return text.replace("|", "\\|")
 
 
 def directory_table(records, descriptions):
+    """The list of skills in the README, written for the person who will use one.
+
+    An index of the areas of work, then one table per area. A row gives the title
+    of the skill as AWS Quick shows it (display_name), linked to the text of the
+    skill, then one sentence, then a link that downloads the zip in one click.
+    """
     by_cat = {}
     for r in records:
         by_cat.setdefault(r["category"], []).append(r)
     untitled = sorted(set(by_cat) - set(CATEGORY_TITLES))
     if untitled:
         print(f"  note: no title for {', '.join(untitled)}, using the slug")
-    lines = []
-    for cat in sorted(by_cat, key=lambda c: CATEGORY_TITLES.get(c, c)):
-        rows = sorted(by_cat[cat], key=lambda r: r["name"])
-        title = CATEGORY_TITLES.get(cat, cat.replace("-", " ").capitalize())
-        lines += ["", f"### {title} ({len(rows)})", "",
-                  "| Skill | What it does | Archive |", "|---|---|---|"]
+    cats = sorted(by_cat, key=lambda c: CATEGORY_TITLES.get(c, c))
+    titles = {c: f"{CATEGORY_TITLES.get(c, c.replace('-', ' ').capitalize())} ({len(by_cat[c])})" for c in cats}
+    lines = ["", "Jump to: " + " · ".join(f"[{titles[c]}](#{anchor(titles[c])})" for c in cats)]
+    for cat in cats:
+        rows = sorted(by_cat[cat], key=lambda r: r["display_name"].lower())
+        lines += ["", f"### {titles[cat]}", "",
+                  "| Skill | What it does | Download |", "|---|---|---|"]
         for r in rows:
-            cell = one_liner(descriptions[r["name"]]).replace("|", "\\|")
-            lines.append(f"| [`{r['name']}`](skills/{cat}/{r['name']}/) | {cell} | "
-                         f"[zip](dist/skills/{r['name']}.zip) |")
+            lines.append(f"| [{table_text(r['display_name'])}](skills/{cat}/{r['name']}/SKILL.md) | "
+                         f"{table_text(one_liner(descriptions[r['name']]))} | "
+                         f"[Download]({DOWNLOAD_BASE}{r['name']}.zip) |")
     return "\n".join(lines) + "\n"
 
 
@@ -665,7 +708,7 @@ def main():
 
     found, source_total, readme_skipped = discover(src)
 
-    staged, excluded, leftovers = {}, [], []
+    staged, excluded, leftovers, named = {}, [], [], []
     for category, name, folder, refs in found:
         skill_md = folder / "SKILL.md"
         if name in EXCLUDE:
@@ -694,6 +737,9 @@ def main():
 
         desc, d_fired = retarget(" ".join(fm["description"].split()))
         body, b_fired = retarget(body)
+        desc, d_dropped = drop_pointers(desc)
+        body, b_dropped = drop_pointers(body)
+        dropped = d_dropped + b_dropped
 
         ov = OVERRIDES / name
         overridden = []
@@ -738,6 +784,8 @@ def main():
                 if text is not None:
                     text, r_fired = retarget(text)
                     b_fired += r_fired
+                    text, r_dropped = drop_pointers(text)
+                    dropped += r_dropped
             if text is None:
                 # not UTF-8 (an image, a workbook): carried byte for byte and named in the manifest
                 files[rel] = data
@@ -762,6 +810,9 @@ def main():
                 else:
                     where = f"{rel} line {line}"
                 leftovers.append(f"{name}: {where}: {hit!r}")
+            for m in EXCLUDED_NAME.finditer(text):
+                around = " ".join(text[max(0, m.start() - 40):m.end() + 20].split())
+                named.append(f"{name}: {rel}: {around!r}")
 
         archive = build_zip(name, files)
         staged[name] = {
@@ -779,6 +830,7 @@ def main():
                 "reference_files": sorted(k for k in files if k != "SKILL.md"),
                 "binary_reference_files": binary,
                 "terms_rewritten": sorted(set(d_fired + b_fired)),
+                "excluded_pointers_dropped": dropped,
                 "overridden": overridden,
                 "sha256": hashlib.sha256(files["SKILL.md"]).hexdigest()[:16],
                 "zip_sha256": hashlib.sha256(archive).hexdigest()[:16],
@@ -792,6 +844,11 @@ def main():
                  "fix it upstream or with overrides/<name>/patch.json. A line number is "
                  "the line the phrase starts on.\n  "
                  + "\n  ".join(leftovers))
+    if named:
+        sys.exit("STOP, nothing written. A skill that is left out of this collection is still named in a "
+                 "text that would ship.\n  The clause ', use <name> instead' is dropped by rule. Any other "
+                 "mention has no mechanical rewrite: fix it upstream or with an override.\n  "
+                 + "\n  ".join(named))
     stale_exclusions = sorted(set(EXCLUDE) - {e["name"] for e in excluded})
     if stale_exclusions:
         sys.exit("STOP, nothing written. EXCLUDE names skills that are not in the source: "
@@ -931,6 +988,8 @@ def main():
     print(f"  source READMEs     {readme_skipped} skipped on purpose")
     print(f"  reference files    {sum(len(r['reference_files']) for r in manifest['skills'])}")
     print(f"  term rewrites      {len(rewritten)}: {', '.join(rewritten) or 'none'}")
+    pointed = [r["name"] for r in manifest["skills"] if r["excluded_pointers_dropped"]]
+    print(f"  pointers dropped   {len(pointed)}: {', '.join(pointed) or 'none'}")
     print(f"  overridden         {len(over)}: {', '.join(over) or 'none'}")
     print(f"  tightest headroom  " + ", ".join(f"{n} ({h} chars)" for h, n in tight))
     for line in renamed:

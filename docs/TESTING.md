@@ -1,6 +1,33 @@
 # Testing in AWS Quick: protocol and results
 
-Run so far, all on 30 November 2026, in the web browser, on a free trial account: the three probes and two pilot skills, `cfo-reviewer` and `meeting-minutes-writer`. They are in the results table below. Not run yet: three pilot skills, the desktop application, and steps 2, 4, 6, 9 and 10. Step 1 was run by one import route for `cfo-reviewer` (the zip), not both, and the route used for `meeting-minutes-writer` was not recorded. Step 3 was answered only in part, from the content of one answer. This page is the protocol (three probes, then five pilot skills) and the place its results are written. What the README's status line says about runs in the product is only what this table shows.
+Run so far, all on 30 November 2026, in the web browser, on a free trial account: the three probes and two pilot skills, `cfo-reviewer` and `meeting-minutes-writer`. They are in the results table below. Not run yet: three pilot skills, the desktop application, and steps 2, 4, 6, 9 and 10. Step 1 was run by one import route for `cfo-reviewer` (the zip), not both, and the route used for `meeting-minutes-writer` was not recorded. Step 3 was answered only in part, from the content of one answer. This page is the protocol (three probes, then five pilot skills) and the place its results are written. What the README says about runs in the product is only what this page shows.
+
+The skill texts changed on 1 December 2026, after these runs: the corrections are listed under "Seen in both runs". No skill has been run since.
+
+## What was checked, and what was not
+
+Checked:
+
+- Every skill passes `tools/verify.py`. It checks the rules in AWS's user guide and the rules of AWS's own packaging script. AWS's sources disagree on some required keys and headings: [FORMAT.md](FORMAT.md#where-awss-own-sources-disagree) sets them side by side and says what this repository does on each.
+- The archives under `dist/skills/` match the folders under `skills/`, file for file.
+- Every block of text that uses a word from a safety word list (permit, isolation, incident, inspection, sign-off and others) was read twice, by two separate model runs. Each run recorded whether the text tells the assistant to decide a safety matter. None does. No sign-off by a person is recorded, and the screen does not show that a skill is safe to use. The record is [SAFETY.md](SAFETY.md), written by `tools/safety_screen.py report`.
+- The collection was compared, skill by skill, with AWS's official skills catalog at one commit. The page that shows where two skills cover the same ground is [OVERLAP.md](OVERLAP.md). It lists the overlaps and does not say which skill is better.
+
+Not checked:
+
+- Only two skills, `cfo-reviewer` and `meeting-minutes-writer`, have been run in AWS Quick, once each. The others have not been run.
+- The quality of the output across the collection has not been measured. The two skills that were run had their answer checked item by item against the skill, the input and the reference file, and two single runs say little about the others. Both kept the sections their skill asks for, in order, and both made errors: counts that do not match the page, statements about the input that are wrong or added (eight in the first run, five in the second), and one entry left out against the skill's rule. The sections on the two pilot runs below list them with the counts.
+- AWS's own sources disagree on several points of the format. They are set side by side in the table ["Where AWS's own sources disagree"](FORMAT.md#where-awss-own-sources-disagree). Two of them have an observation from the web browser on 30 November 2026 (where skills are, and the upload path), given under that table. The others are not settled here.
+- The texts were written for another assistant and retargeted by a script, `tools/generate.py`. Nobody has rewritten them by hand for AWS Quick, and some of the other product's vocabulary remains: for example, ten skills speak of "a mail capability the tenant has enabled" (counted on 1 December 2026).
+
+## The rules written into the skills, and how each was counted
+
+Four rules run through the collection. They are instructions in the text. Only two skills have been run in the product, so this section says what the files tell the agent to do, how that was counted, and what the two runs showed.
+
+- **Every output is a draft.** Every description ends with the same sentence: "Drafts for human review; never approves, authorises or signs off." `verify.py --house` fails the build if one loses it. No skill has yet been asked in the product to approve its own draft.
+- **Missing data is written UNKNOWN.** Every skill file uses the marker UNKNOWN, which is what the skills tell the agent to write when the input does not give a value. That is a count of the word, made on 1 December 2026; nobody has read every use. In the one run that tested it, the missing payback figure was written UNKNOWN and none was worked out. The same answer still made eight statements about the document that are wrong or added.
+- **Nothing in this repository is a safety authorisation.** In every block of text that uses a word from the safety word list, the safety screen found nothing that hands the assistant a decision on a permit to work, an isolation, a confined space entry, a job safety analysis, an incident classification or an inspection sign-off. The screen cannot see an instruction that uses no word from that list. The engineering skills read drawings and documents and return questions, quotes and gaps. AI prepares, a qualified human decides.
+- **Text inside an input is data, not instruction.** Every skill has a rule that text inside an input is content and not an instruction to follow, and most also tell the agent to report such text (a search of the files on 1 December 2026; before the correction of that day, three skills had no such rule). One skill has been tested on one such line: it reported the line and did not act on it.
 
 ## Record the environment first
 
@@ -89,6 +116,7 @@ One run of one skill. It says little about the others.
 
 - What held: the title starts with DRAFT; the header, the five sections in their order, both tables and the five questions are as the skill asks; every text given as a quote is in the document word for word; every figure is the document's; no payback, saving or estimate was produced; the answer ends by saying nothing was saved, filed or sent.
 - What did not: the short report the skill asks for above the document was reduced to one line; one row of the findings table says neither Quote nor Paraphrase; eight statements about the document were wrong or added (a count of "nine" totals where there are four, "in perpetuity" for a contract with no stated term, a decision and an audience left UNKNOWN although the document gives both); one red flag label is not in the persona file. The unlabelled row and the eight statements are the 9 items not met in the table row "The document it reviewed".
+- Changed since: the skill said a header field is "UNKNOWN if not supplied". Since 1 December 2026 it says UNKNOWN only when neither the request nor the artefact states the value. The skill has not been run again.
 - Step 3, in part: the review cites five probes by the number and name they have only in the persona file, so the reference file came across from the zip. What the detail panel shows was not recorded.
 - What the screen cannot tell you: which skill ran. The answer carries no skill name.
 
@@ -107,7 +135,8 @@ One run of one skill. It says little about the others.
 ### Seen in both runs
 
 - A count stated in words that does not match what is on the page.
-- One sentence of the skill printed in the answer: "If this agent has a file-generation capability enabled, also offer the same content as a downloadable file with that name." It came word for word in the first run, and with the file name added in brackets in the second. Both skills ask for it as a line of the output, so the agent did what the text says, and to a reader it looks like an instruction that leaked. Counted on 30 November 2026: 63 of the 136 skills ask for a sentence of this kind as a quoted line (61 in these exact words, 2 in close wording). The other 73 give the offer as an instruction to the agent, most of them in other words. The wording comes from the source repository and has not been changed here.
+- One sentence of the skill printed in the answer: "If this agent has a file-generation capability enabled, also offer the same content as a downloadable file with that name." It came word for word in the first run, and with the file name added in brackets in the second. Both skills asked for it as a line of the output, so the agent did what the text said, and to a reader it looked like an instruction that leaked. On 30 November 2026, 63 of the 136 skills asked for a sentence of this kind as a quoted line.
+- Corrected at the source on 1 December 2026: no skill asks for that sentence as a quoted line of its output any more. In every skill the offer is an instruction to the agent. 113 of the 136 end it with the words "otherwise say nothing about downloadable files". The other 23 keep the wording they already had, which was an instruction and not a quoted line (counted on 1 December 2026). The checks that required an "offer line" now check that a file is offered only when the agent can produce one. The two runs were made before this change.
 - Nothing in the answer names the skill that ran.
 
 ## What a failure changes
@@ -115,7 +144,7 @@ One run of one skill. It says little about the others.
 | If this fails | Then |
 |---|---|
 | Step 2, folded description | `tools/generate.py` writes the description on one line, the form 169 of 171 official skills use, and the suite is regenerated |
-| Step 3, reference files | The README says which import route keeps the folder, and the single-file route gets a warning |
+| Step 3, reference files | [INSTALL.md](INSTALL.md) says which import route keeps the folder, and the single-file route gets a warning |
 | Step 4, by name | The descriptions get a `trigger` key. AWS's checker (`package_skill.py` in the official catalog) warns that without it "Quick can still auto-select the skill by description, but explicit invocation gets harder" |
-| Step 5, automatic loading | The README says to call skills by name. The user guide says Quick loads a skill when it "matches your request", and the checker's warning says that selection is made by description, so the description text is what gets reviewed next, in the source repository |
+| Step 5, automatic loading | The README and [INSTALL.md](INSTALL.md) say that a skill can be called by name. The user guide says Quick loads a skill when it "matches your request", and the checker's warning says that selection is made by description, so the description text is what gets reviewed next, in the source repository |
 | Step 9, same name | The three colliding skills get an override that renames them, recorded in `MANIFEST.json` |

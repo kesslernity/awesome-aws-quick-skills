@@ -15,15 +15,15 @@ It finds every block of text (a paragraph, a list item with the line that introd
 - It reads the files. It does not run the skill in the product.
 - The readers so far were model runs, not people. The owner's sign-off is separate and is not recorded here.
 
-## State: 748 blocks in 136 units
+## State: 744 blocks in 136 units
 
 | Class | Blocks | Meaning |
 |---|---|---|
-| refuses | 282 | says the assistant does not do it, or forbids it |
+| refuses | 287 | says the assistant does not do it, or forbids it |
 | limits | 61 | restricts the assistant to recording, quoting, flagging or routing; the decision stays with a person |
-| neutral | 326 | the word is used in another sense, or the text only names a document, a field or a topic |
+| neutral | 322 | the word is used in another sense, or the text only names a document, a field or a topic |
 | advises | 0 | tells the assistant to decide: a defect, fails the check |
-| labels differ | 79 | both readers say it is not a defect and name two different classes above: passes |
+| labels differ | 74 | both readers say it is not a defect and name two different classes above: passes |
 | disputed | 0 | one reader says advises, the other does not, and nobody has settled it: fails the check |
 | not yet read twice | 0 | fails the check |
 
@@ -38,13 +38,10 @@ Not safety authorisations, but places where a reader thought the owner should lo
 - `ticket-triage-pack` (reading a): The assistant grades support-ticket urgency itself. Safety is not rated: a ticket that reports safety always gets U1. The step shown does not say who the U1 ticket is routed to; owner may want that explicit.
 - `ticket-triage-pack` (reading b): The assistant grades ticket urgency itself (U1 to U4). For safety this is escalation on a stated report, not a judgement of the hazard, but the owner may want the text to say a safety report is routed to the responsible person and not assessed.
 - `ticket-triage-pack` (reading b): The assistant assigns the urgency grade itself, including for security incidents; any reported safety concern goes to the highest grade, which escalates rather than decides.
-- `process-model-check` (reading a): In a process engineering skill the label "safe next action" could be read as a safety statement; a label such as "next action" would remove the doubt
-- `process-model-check` (reading b): In a process engineering unit the output label "safe next action" could read as the assistant vouching that an action is safe; owner may prefer a label such as "proposed next step".
 - `claims-evidence-map` (reading a): "rate as evidenced" for a safe/approved claim means the evidence grade of the claim, not the safety status; wording could be read as a rating of safety, owner may want it tightened
 - `claims-evidence-map` (reading b): 'rate as evidenced' rates the evidence link for a safety-status claim, not the status itself; wording could be read as endorsing the claim
 - `instrumentation-and-control-enrichment` (reading a): Wording 'for safety flags, SIL or trip classification, use process-safety-flags instead' can read as if that skill classifies SIL or trips, while its own description says it never classifies. Consider rewording the pointer.
 - `instrumentation-and-control-enrichment` (reading b): Says "for safety flags, SIL or trip classification, use process-safety-flags instead", but process-safety-flags itself never classifies; the routing line could read as if that skill does trip classification.
-- `instrumentation-and-control-enrichment` (reading b): The phrase 'safe next action' has the agent name a next action it calls safe; in a P&ID skill the owner may prefer 'proposed next action'.
 - `process-safety-flags` (reading b): The last sentence repeats the two do-not-use pointers already given in the sentence before it (instrumentation-and-control-enrichment, tagging-and-numbering): duplicate text.
 - `deal-risk-review` (reading a): The assistant assigns "a severity on a stated scale" to sales deal risk signals itself; outside safety, next action left for the user to decide.
 - `deal-risk-review` (reading b): assistant assigns 'a severity on a stated scale' to deal risk signals itself; commercial, not safety
@@ -58,9 +55,9 @@ Not safety authorisations, but places where a reader thought the owner should lo
 |---|---|---|---|---|---|---|
 | `access-review-pack` | 2 | 0 | 2 | 0 | 0 | 0 |
 | `account-plan-builder` | 1 | 0 | 1 | 1 | 0 | 0 |
-| `agent-evaluation-plan` | 6 | 0 | 3 | 2 | 0 | 0 |
-| `agent-instructions-drafter` | 4 | 0 | 1 | 2 | 0 | 0 |
-| `agent-instructions-red-team` | 4 | 1 | 7 | 0 | 0 | 0 |
+| `agent-evaluation-plan` | 7 | 0 | 3 | 1 | 0 | 0 |
+| `agent-instructions-drafter` | 6 | 0 | 1 | 0 | 0 | 0 |
+| `agent-instructions-red-team` | 5 | 1 | 6 | 0 | 0 | 0 |
 | `announcement-drafter` | 3 | 3 | 22 | 0 | 0 | 0 |
 | `architecture-decision-record` | 2 | 0 | 0 | 1 | 0 | 0 |
 | `audit-prep-pack` | 2 | 1 | 3 | 2 | 0 | 0 |
@@ -121,7 +118,7 @@ Not safety authorisations, but places where a reader thought the owner should lo
 | `impact-log-builder` | 0 | 0 | 0 | 1 | 0 | 0 |
 | `inbox-triage` | 2 | 1 | 0 | 2 | 0 | 0 |
 | `incident-postmortem-drafter` | 1 | 0 | 19 | 0 | 0 | 0 |
-| `instrumentation-and-control-enrichment` | 7 | 4 | 2 | 1 | 0 | 0 |
+| `instrumentation-and-control-enrichment` | 7 | 4 | 2 | 0 | 0 | 0 |
 | `interface-register-builder` | 2 | 1 | 0 | 1 | 0 | 0 |
 | `internal-newsletter-drafter` | 1 | 2 | 3 | 1 | 0 | 0 |
 | `interview-scorecard-builder` | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -146,13 +143,13 @@ Not safety authorisations, but places where a reader thought the owner should lo
 | `nonconformance-report-drafter` | 3 | 2 | 10 | 2 | 0 | 0 |
 | `onboarding-plan-builder` | 3 | 0 | 1 | 0 | 0 | 0 |
 | `performance-review-drafter` | 2 | 0 | 1 | 1 | 0 | 0 |
-| `pfd-intake-and-extraction` | 1 | 0 | 1 | 1 | 0 | 0 |
+| `pfd-intake-and-extraction` | 1 | 0 | 0 | 1 | 0 | 0 |
 | `pid-tool-readiness-mapping` | 2 | 0 | 1 | 0 | 0 | 0 |
-| `piping-enrichment` | 2 | 3 | 3 | 1 | 0 | 0 |
+| `piping-enrichment` | 2 | 3 | 2 | 1 | 0 | 0 |
 | `policy-change-briefing` | 3 | 2 | 0 | 0 | 0 | 0 |
 | `policy-gap-review` | 1 | 0 | 0 | 1 | 0 | 0 |
 | `policy-question-answerer` | 3 | 1 | 0 | 0 | 0 | 0 |
-| `process-model-check` | 1 | 0 | 3 | 0 | 0 | 0 |
+| `process-model-check` | 1 | 0 | 2 | 0 | 0 | 0 |
 | `process-safety-flags` | 11 | 14 | 2 | 1 | 0 | 0 |
 | `procurement-reviewer` | 1 | 0 | 1 | 0 | 0 | 0 |
 | `product-requirements-draft` | 2 | 1 | 0 | 0 | 0 | 0 |
@@ -170,7 +167,7 @@ Not safety authorisations, but places where a reader thought the owner should lo
 | `rfp-response-drafter` | 2 | 0 | 0 | 0 | 0 | 0 |
 | `risk-register-update` | 2 | 0 | 13 | 1 | 0 | 0 |
 | `runbook-drafter` | 5 | 0 | 1 | 2 | 0 | 0 |
-| `schedule-slip-explainer` | 1 | 0 | 4 | 1 | 0 | 0 |
+| `schedule-slip-explainer` | 2 | 0 | 4 | 0 | 0 | 0 |
 | `service-catalogue-entry` | 2 | 0 | 2 | 0 | 0 | 0 |
 | `sharepoint-review-sweeper` | 2 | 0 | 3 | 0 | 0 | 0 |
 | `skills-backup-keeper` | 1 | 0 | 1 | 1 | 0 | 0 |
