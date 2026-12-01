@@ -80,7 +80,7 @@ python3 tools/generate.py --check    # the tree has not drifted from its source
 
 ## Where these come from
 
-Not written here. Generated from [awesome-copilot-agent-skills](https://github.com/kesslernity/awesome-copilot-agent-skills?utm_source=github&utm_medium=repo&utm_campaign=aws_quick_skills), which holds the same text in the same category tree, by `tools/generate.py`. One text, several repositories, so a correction upstream reaches this one on the next run. Source commit: `<!-- source-commit:start -->179c7c97b6c3<!-- source-commit:end -->`.
+Not written here. Generated from [awesome-copilot-agent-skills](https://github.com/kesslernity/awesome-copilot-agent-skills?utm_source=github&utm_medium=repo&utm_campaign=aws_quick_skills), which holds the same text in the same category tree, by `tools/generate.py`. One text, several repositories, so a correction upstream reaches this one on the next run. Source commit: <!-- source-commit:start -->179c7c97b6c3<!-- source-commit:end -->.
 
 The generator changes four things and records all of them in `MANIFEST.json`, with a hash per skill:
 
