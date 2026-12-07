@@ -53,7 +53,8 @@ Everything in this section is mine: I am the author, and the seller of the paid 
 
 Free:
 
-- [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_newsletter): a newsletter with news on generative AI, prompts to try and one insight, every other Tuesday.
+- [AWS Quick, on one page](https://www.kesslernity.com/aws-quick-on-one-page?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_aws_quick_sheet): a free cheat sheet covering the loop for you, eight checks before you teach anyone else, and which half of the work is yours.
+- [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_newsletter): a newsletter with news on generative AI, prompts to try and one insight.
 - [AI Quick Start Essentials](https://trainings.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_course): a starter course on the essentials of responsible AI use.
 - [Should this process exist?](https://www.kesslernity.com/tools/triage-floor?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_tool_triage): a tool to check that a process is worth keeping before you build a skill for it. No signup, and nothing you type leaves your browser.
 - [The AI Champion's Playbook, free sample](https://store.kesslernity.com/l/cabrti?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_playbook_sample): the opening pages and chapter 1.
@@ -61,6 +62,7 @@ Free:
 
 Paid. These are products for sale. Each has its own terms, and the free licence of the skills does not cover them. The price is on each page:
 
+- [The AWS Quick Deployment Kit](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_aws_quick_kit): what a deployment lead needs to take AWS Quick from a first account to governed, measured use. It holds 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets.
 - [The AI Champion's Playbook](https://store.kesslernity.com/l/ryymlf?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_playbook): a manual for the person who ended up leading AI at work without planning to.
 - [When Not to Use AI](https://store.kesslernity.com/l/nusvz?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_when_not): a decision framework for teams.
 - [AI Exit Drill](https://store.kesslernity.com/l/ai-exit-drill?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_exit_drill): practise switching AI tools before your contract is renewed.
