@@ -5,6 +5,8 @@
 [![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) <!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-130%2B-blue)](skills/)<!-- badge-skills:end -->
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-green)](https://agentskills.io)
 
+**Start here, free:** [AWS Quick, on one page](https://www.kesslernity.com/aws-quick-on-one-page?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=hero) is the loop these skills are written for: Ground, Draft, Check, Decide. Three printable pages: the loop, eight checks before you teach anyone else, and which half of the work is yours.
+
 Made by one independent author. Not affiliated with, or endorsed by, Amazon Web Services (AWS).
 
 **Before you start.** You need an AWS Quick account. Open AWS Quick in your web browser and look at the menu on the left: you should see **Customize**. Open it and look for a tab named **Skills**. If the tab is not there, ask the person who manages AWS Quick in your company: an administrator can switch skills off.
