@@ -168,12 +168,13 @@ class Fixture:
 
     def table_row(self, category, name):
         """One row of the README directory table: (title shown, 'What it does' cell, download address)."""
-        pat = re.compile(r"^\| \[(.*)\]\(skills/%s/%s/SKILL\.md\) \| (.*) \| \[Download\]\((\S+)\) \|$"
+        # Columns: Skill | What it does | Can also read | Download (the third added 8 Dec 2026).
+        pat = re.compile(r"^\| \[(.*)\]\(skills/%s/%s/SKILL\.md\) \| (.*) \|\s*([^|]*?)\s*\| \[Download\]\((\S+)\) \|$"
                          % (re.escape(category), re.escape(name)))
         for line in (self.marker("skill-directory") or "").splitlines():
             m = pat.match(line)
             if m:
-                return m.groups()
+                return m.group(1), m.group(2), m.group(4)
         return None
 
     def table_cell(self, category, name):
@@ -300,6 +301,9 @@ REGISTRY = (
     "hidden skill folder stops the run",
     "folder without a skill file stops the run",
     "exclusion that names no source skill stops the run",
+    "quick: a description naming another vendor's product stops the run",
+    "quick: an allowlisted product name is accepted",
+    "quick: a hand-tagged skill shows what it can also read",
     "second run: a skill removed from the source disappears",
     "second run: a stray file under skills is drift and is removed",
     "second run: a stray file under dist/skills is drift and is removed",
@@ -1258,6 +1262,34 @@ def stale_exclusion(ctx):
     want = STOP + " EXCLUDE names skills that are not in the source: skill-file-reviewer"
     text = ctx.stops(fx, want)
     ctx.check(text.startswith(STOP), "the message should start with %r, it is:\n%s" % (STOP, text.strip()))
+
+
+@case("quick: a description naming another vendor's product stops the run")
+def quick_foreign(ctx):
+    # A Quick user must not be told a skill works with a product Quick does not have.
+    fx = Fixture(ctx, extra={"skills/meetings/gamma-skill/SKILL.md":
+                             skill("gamma-skill", "Drafts a Copilot summary. Use when asked.")})
+    ctx.stops(fx, "gamma-skill: description names 'Copilot'")
+
+
+@case("quick: an allowlisted product name is accepted")
+def quick_foreign_ok(ctx):
+    # The allowlist is the only way past the stop, and it must work.
+    fx = Fixture(ctx, extra={"skills/it/sharepoint-review-sweeper/SKILL.md":
+                             skill("sharepoint-review-sweeper", "Reviews SharePoint pages. Use when asked.")})
+    code, text = fx.run()
+    ctx.check(code == 0, "an allowlisted skill should generate, the run said:\n%s" % text.strip())
+
+
+@case("quick: a hand-tagged skill shows what it can also read")
+def quick_reach(ctx):
+    # QUICK_REACH reaches the README: the row of a tagged skill names the source in its own column.
+    fx = Fixture(ctx, extra={"skills/productivity/inbox-triage/SKILL.md": skill("inbox-triage")})
+    code, text = fx.run()
+    ctx.check(code == 0, "the run should succeed, it said:\n%s" % text.strip())
+    rows = [l for l in (fx.marker("skill-directory") or "").splitlines() if "/inbox-triage/SKILL.md)" in l]
+    ctx.check(len(rows) == 1 and "| email |" in rows[0],
+              "the inbox-triage row should hold '| email |', it is %r" % rows)
 
 
 # ------------------------------------------------------------------ second runs
@@ -2365,6 +2397,15 @@ MUTATIONS = [
      ("folder without a skill file stops the run",)),
     ("exclusion that names no source skill accepted",
      "    if stale_exclusions:", "    if False:", ("exclusion that names no source skill stops the run",)),
+    ("quick: foreign product name accepted",
+     "if foreign and name not in QUICK_FOREIGN_OK:", "if False:",
+     ("quick: a description naming another vendor's product stops the run",)),
+    ("quick: allowlist ignored",
+     "if foreign and name not in QUICK_FOREIGN_OK:", "if foreign:",
+     ("quick: an allowlisted product name is accepted",)),
+    ("quick: reach tags dropped",
+     '"quick_reach": QUICK_REACH.get(name, []),', '"quick_reach": [],',
+     ("quick: a hand-tagged skill shows what it can also read",)),
     ("M5 nothing is ever counted as removed",
      "removed = sorted(set(current) - set(wanted))", "removed = []",
      ("second run: a skill removed from the source disappears",

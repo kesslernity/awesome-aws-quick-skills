@@ -119,6 +119,31 @@ EXCLUDE = {
     ),
 }
 
+# AWS Quick checks, added 8 Dec 2026 from a review AWS Quick itself wrote of this generator.
+# A description that names another vendor's product misleads a Quick user: the run stops,
+# unless the skill is about that product as a data source and is listed in QUICK_FOREIGN_OK.
+QUICK_FOREIGN = re.compile(r"\b(?:Microsoft 365 Copilot|Copilot Studio|Copilot|Microsoft 365|M365|Power Automate|SharePoint|OneDrive)\b")
+QUICK_FOREIGN_OK = {
+    "sharepoint-review-sweeper": "Its job is reviewing SharePoint content that AWS Quick can reach through a connector.",
+}
+QUICK_HEADROOM_WARN = 40       # characters left under DESC_MAX before a warning
+QUICK_DISPLAY_MAX = 64         # warn above this display_name length
+# Read by hand, skill by skill (8 Dec 2026), not matched by keyword: every skill here works on what
+# the user pastes or attaches, and these also read the sources named when AWS Quick can reach them.
+# A keyword match would have tagged skills that only mention an email the user pastes.
+QUICK_REACH = {
+    "commitment-catcher": ["email", "chat", "meeting transcripts"],
+    "custom-daily-brief": ["email", "calendar", "chat"],
+    "inbox-triage": ["email"],
+    "meeting-prep-onepager": ["calendar", "email", "chat"],
+    "report-attachment-analyzer": ["email"],
+    "news-monitor-digest": ["web search"],
+}
+# Built to be run again on a cadence without a person in the loop at each step. commitment-catcher
+# is left out on purpose: its step 7 waits for the user's typed approval. Whether AWS Quick can run
+# a skill inside a routine has not been tried; the README says so.
+QUICK_RECURRING = {"custom-daily-brief", "news-monitor-digest", "report-attachment-analyzer"}
+
 # A text that ships must not send its reader to a skill this collection leaves out. The source
 # texts say "..., use skill-file-reviewer instead". POINTER is that clause for any excluded name,
 # with or without backticks around the name: drop_pointers() removes it. EXCLUDED_NAME is the
@@ -435,10 +460,13 @@ def directory_table(records, descriptions):
     for cat in cats:
         rows = sorted(by_cat[cat], key=lambda r: r["display_name"].lower())
         lines += ["", f"### {titles[cat]}", "",
-                  "| Skill | What it does | Download |", "|---|---|---|"]
+                  "| Skill | What it does | Can also read | Download |", "|---|---|---|---|"]
         for r in rows:
+            reach = ", ".join(r.get("quick_reach", []))
+            if r.get("quick_recurring"):
+                reach = (reach + "; " if reach else "") + "built to repeat"
             lines.append(f"| [{table_text(r['display_name'])}](skills/{cat}/{r['name']}/SKILL.md) | "
-                         f"{table_text(one_liner(descriptions[r['name']]))} | "
+                         f"{table_text(one_liner(descriptions[r['name']]))} | {reach} | "
                          f"[Download]({DOWNLOAD_BASE}{r['name']}.zip) |")
     return "\n".join(lines) + "\n"
 
@@ -708,7 +736,7 @@ def main():
 
     found, source_total, readme_skipped = discover(src)
 
-    staged, excluded, leftovers, named = {}, [], [], []
+    staged, excluded, leftovers, named, quick_warns = {}, [], [], [], []
     for category, name, folder, refs in found:
         skill_md = folder / "SKILL.md"
         if name in EXCLUDE:
@@ -801,6 +829,16 @@ def main():
             sys.exit(f"{name}: description is {len(desc)} characters, the cap is {DESC_MAX}")
         if name in staged:
             sys.exit(f"{name}: two source skills share this name")
+        foreign = QUICK_FOREIGN.search(desc)
+        if foreign and name not in QUICK_FOREIGN_OK:
+            sys.exit(f"{name}: description names {foreign.group(0)!r}, a product AWS Quick does not have. "
+                     "Fix it upstream or with an override, or add the skill to QUICK_FOREIGN_OK with a reason")
+        if DESC_MAX - len(desc) < QUICK_HEADROOM_WARN:
+            quick_warns.append(f"{name}: description has {DESC_MAX - len(desc)} characters left under {DESC_MAX}")
+        if len(display) > QUICK_DISPLAY_MAX:
+            quick_warns.append(f"{name}: display_name is {len(display)} characters, over {QUICK_DISPLAY_MAX}")
+        if "Use when" not in desc:
+            quick_warns.append(f"{name}: description has no 'Use when' trigger phrase")
         for rel, text in texts.items():
             for line, hit in leftover_hits(text):
                 if rel == "description":
@@ -830,6 +868,8 @@ def main():
                 "reference_files": sorted(k for k in files if k != "SKILL.md"),
                 "binary_reference_files": binary,
                 "terms_rewritten": sorted(set(d_fired + b_fired)),
+                "quick_reach": QUICK_REACH.get(name, []),
+                "quick_recurring": name in QUICK_RECURRING,
                 "excluded_pointers_dropped": dropped,
                 "overridden": overridden,
                 "sha256": hashlib.sha256(files["SKILL.md"]).hexdigest()[:16],
@@ -849,6 +889,10 @@ def main():
                  "text that would ship.\n  The clause ', use <name> instead' is dropped by rule. Any other "
                  "mention has no mechanical rewrite: fix it upstream or with an override.\n  "
                  + "\n  ".join(named))
+    stale_quick = sorted((set(QUICK_REACH) | QUICK_RECURRING | set(QUICK_FOREIGN_OK)) - set(staged))
+    if stale_quick:
+        quick_warns.append("QUICK_REACH, QUICK_RECURRING or QUICK_FOREIGN_OK names skills that are "
+                           "not generated, so their tags are unused: " + ", ".join(stale_quick))
     stale_exclusions = sorted(set(EXCLUDE) - {e["name"] for e in excluded})
     if stale_exclusions:
         sys.exit("STOP, nothing written. EXCLUDE names skills that are not in the source: "
@@ -999,6 +1043,10 @@ def main():
     print(f"  skills   added {len(added)}  changed {len(changed)}  removed {len(removed)}")
     print(f"  archives added {len(z_added)}  changed {len(z_changed)}  removed {len(z_removed)}")
     print(f"  README markers     {len(filled)} filled")
+    # AWS Quick checks: printed on a write run only, after the summary, so --check output
+    # stays a list of drift and nothing else.
+    for w in quick_warns:
+        print(f"  warn: {w}")
     return 0
 
 
