@@ -2,10 +2,14 @@
 
 > **<!-- n-skills:start -->130+<!-- n-skills:end --> ready-made skills for AWS Quick, in <!-- n-categories:start -->29<!-- n-categories:end --> areas of work. Pick a skill, download its zip file, add it on the Skills tab of AWS Quick. No program to install, no code to write. Every skill is written to prepare a draft for you to check.**
 
-[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) <!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-130%2B-blue)](skills/)<!-- badge-skills:end -->
+[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) [![check](https://github.com/kesslernity/awesome-aws-quick-skills/actions/workflows/check.yml/badge.svg)](https://github.com/kesslernity/awesome-aws-quick-skills/actions/workflows/check.yml) <!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-130%2B-blue)](skills/)<!-- badge-skills:end -->
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-green)](https://agentskills.io)
 
 **Start here, free:** [AWS Quick, on one page](https://www.kesslernity.com/aws-quick-on-one-page?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=hero) is the loop these skills are written for: Ground, Draft, Check, Decide. Three printable pages: the loop, eight checks before you teach anyone else, and which half of the work is yours.
+
+**Rolling AWS Quick out?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=first_screen_paid): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets.
+
+**Same library on other platforms:** [Microsoft 365 Copilot agents](https://github.com/kesslernity/awesome-copilot-agent-skills?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=sibling_copilot_top) and [Mistral Vibe](https://github.com/kesslernity/awesome-mistral-vibe-skills?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=sibling_mistral_top).
 
 Made by one independent author. Not affiliated with, or endorsed by, Amazon Web Services (AWS).
 
@@ -64,7 +68,7 @@ Free:
 
 Paid. These are products for sale. Each has its own terms, and the free licence of the skills does not cover them. The price is on each page:
 
-- [The AWS Quick Deployment Kit](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_aws_quick_kit): what a deployment lead needs to take AWS Quick from a first account to governed, measured use. It holds 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets.
+- [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_aws_quick_kit): what a deployment lead needs to take AWS Quick from a first account to governed, measured use. It holds 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets.
 - [The AI Champion's Playbook](https://store.kesslernity.com/l/ryymlf?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_playbook): a manual for the person who ended up leading AI at work without planning to.
 - [When Not to Use AI](https://store.kesslernity.com/l/nusvz?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_when_not): a decision framework for teams.
 - [AI Exit Drill](https://store.kesslernity.com/l/ai-exit-drill?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_exit_drill): practise switching AI tools before your contract is renewed.
