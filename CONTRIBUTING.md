@@ -40,6 +40,19 @@ The generator changes four things and records all of them in `MANIFEST.json`, wi
 
 It also fills the figures of the README (the number of skills shown, the list of skills by area of work, the source commit, the largest skill, the names shared with AWS's catalog) between comment markers, so that no figure there is typed by hand.
 
+## Who the README is for
+
+The README is read by people who use AWS Quick at work and are not in IT. It says what the skills do, how to add one and where they stop, and nothing about how they are made. Keep it that way: how the collection is built, the checks, the safety record and the test protocol belong here and in `docs/`, and the README reaches them through the closed "For administrators and contributors" section at its end. The figures the generator fills sit in that section and in the first lines, between comment markers, as before.
+
+Two parts of the README are written by hand and can go stale:
+
+- **"30 skills you won't find in AWS's own list".** It is the "No counterpart found" list of [`docs/OVERLAP.md`](docs/OVERLAP.md), with a plain sentence per skill. When `tools/overlap-data.json` changes, update that list, its count and its date with it.
+- **"Tried so far".** It says only what [`docs/TESTING.md`](docs/TESTING.md) shows. Change it when a new run is recorded there, not before.
+
+The three links at the top (free course, newsletter, AI Seat Index) and the paid lines under "More from the same author" carry `utm_campaign=awsq_skills`. Paid products stay below the list of skills.
+
+## The list of skills
+
 The list of skills is written for the person who will use one. A row shows the title of the skill (its `display_name`), linked to the text of the skill, then the first sentence of its description, stopped at a colon when it has one and never cut in the middle of a phrase, then a link that downloads the zip in one click. An index of the areas of work stands above the first table.
 
 ## The loop

@@ -1,84 +1,89 @@
 # Awesome AWS Quick Skills
 
-> **<!-- n-skills:start -->130+<!-- n-skills:end --> ready-made skills for AWS Quick, in <!-- n-categories:start -->29<!-- n-categories:end --> areas of work. Pick a skill, download its zip file, add it on the Skills tab of AWS Quick. No program to install, no code to write. Every skill is written to prepare a draft for you to check.**
+**<!-- n-skills:start -->130+<!-- n-skills:end --> ready-made skills for AWS Quick.** A skill teaches AWS Quick one job: review a business case the way a finance director would, turn rough notes into minutes, draft a job description or a runbook. You add it once. After that, you ask for the job in your own words. No program to install, no code to write.
 
-[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/) [![check](https://github.com/kesslernity/awesome-aws-quick-skills/actions/workflows/check.yml/badge.svg)](https://github.com/kesslernity/awesome-aws-quick-skills/actions/workflows/check.yml) <!-- badge-skills:start -->[![Skills](https://img.shields.io/badge/skills-130%2B-blue)](skills/)<!-- badge-skills:end -->
-[![Format](https://img.shields.io/badge/format-Agent%20Skills-green)](https://agentskills.io)
+Every skill is written to give you a draft. None is written to send, post, approve or sign anything for you: that step stays yours, after you have checked the draft.
 
-**Start here, free:** [AWS Quick, on one page](https://www.kesslernity.com/aws-quick-on-one-page?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=hero) is the loop these skills are written for: Ground, Draft, Check, Decide. Three printable pages: the loop, eight checks before you teach anyone else, and which half of the work is yours.
+**New to AI at work?** [AI Quick Start Essentials](https://trainings.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=hero) is a free 35 minute course on using AI well and safely.
 
-**Rolling AWS Quick out?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=first_screen_paid): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets.
+**Want practical AI tips?** [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=hero) is a free newsletter every two weeks with practical AI tips for your work. A four minute read.
 
-**Same library on other platforms:** [Microsoft 365 Copilot agents](https://github.com/kesslernity/awesome-copilot-agent-skills?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=sibling_copilot_top) and [Mistral Vibe](https://github.com/kesslernity/awesome-mistral-vibe-skills?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=sibling_mistral_top).
+**Comparing AI tools?** [AI Seat Index](https://aiseatindex.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=free_tools) lists what each enterprise AI seat costs and what comes with it, each price sourced and dated.
 
-Made by one independent author. Not affiliated with, or endorsed by, Amazon Web Services (AWS).
+## 30 skills you won't find in AWS's own list
 
-**Before you start.** You need an AWS Quick account. Open AWS Quick in your web browser and look at the menu on the left: you should see **Customize**. Open it and look for a tab named **Skills**. If the tab is not there, ask the person who manages AWS Quick in your company: an administrator can switch skills off.
+AWS Quick comes with its own skills from Amazon. When the two lists were compared on 30 November 2026, these 30 had nothing like them there. Most are for engineering, HR, IT and quality teams.
 
-**These skills are new on AWS Quick.** They were written for another assistant first, then adapted for AWS Quick. Two of them have been tried in AWS Quick so far: **CFO Reviewer** and **Meeting minutes writer**. So start with a document you know well, and read the draft before you use it. The notes from those two tries are in [docs/TESTING.md](docs/TESTING.md), which is a technical page.
+**Engineering documents**
 
----
+- [Management of change intake](skills/engineering-document-control/management-of-change-intake/SKILL.md): turns a change request (an email, a meeting note or a marked-up drawing) into a draft change record. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/management-of-change-intake.zip)
+- [Master document register check](skills/engineering-document-control/master-document-register-check/SKILL.md): checks your master document register for gaps and lists the questions for document control. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/master-document-register-check.zip)
+- [Transmittal drafter](skills/engineering-document-control/transmittal-drafter/SKILL.md): drafts a document transmittal from a document list and your project's template. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/transmittal-drafter.zip)
 
-## What a skill is, in plain words
+**Process diagrams, from PFD to P&ID. The eight work together on one job, roughly in this order**
 
-A skill is a short set of written instructions. It tells the AWS Quick assistant how to do one job: what to read, which steps to follow, and what the result must look like. You add a skill once. After that, when you ask for that job, the assistant is meant to follow the skill, so you do not have to explain the job again.
+- [PFD intake and extraction](skills/engineering-pfd-to-pid/pfd-intake-and-extraction/SKILL.md): reads a process flow diagram and lists everything on it, with where each item came from. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/pfd-intake-and-extraction.zip)
+- [Process model check](skills/engineering-pfd-to-pid/process-model-check/SKILL.md): checks that list as a process and returns findings and open questions only. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/process-model-check.zip)
+- [Piping enrichment](skills/engineering-pfd-to-pid/piping-enrichment/SKILL.md): proposes the piping a P&ID adds to the accepted process model. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/piping-enrichment.zip)
+- [Instrumentation and control enrichment](skills/engineering-pfd-to-pid/instrumentation-and-control-enrichment/SKILL.md): proposes the instruments and controls a P&ID adds. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/instrumentation-and-control-enrichment.zip)
+- [Tagging and numbering](skills/engineering-pfd-to-pid/tagging-and-numbering/SKILL.md): proposes tag numbers for new lines and instruments, following your project's numbering procedure. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/tagging-and-numbering.zip)
+- [Process safety flags](skills/engineering-pfd-to-pid/process-safety-flags/SKILL.md): points to where the draft raises a process safety question and what an engineer should look at. It decides nothing. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/process-safety-flags.zip)
+- [P&ID tool readiness mapping](skills/engineering-pfd-to-pid/pid-tool-readiness-mapping/SKILL.md): lists what your P&ID drawing software needs for each proposed item, with the gaps marked. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/pid-tool-readiness-mapping.zip)
+- [Validation and review package](skills/engineering-pfd-to-pid/validation-and-review-package/SKILL.md): checks the proposals, then pulls the work into one package for the engineers to review. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/validation-and-review-package.zip)
 
-Each skill here does one job. For example: review a business case the way a finance director would, turn rough meeting notes into minutes, or compare one clause across several contracts. You attach a document or paste text. You get back a draft that you can check against what you gave.
+**HR and people**
 
-A skill comes as a zip file: one file that holds one or a few small text files. You do not need to open it.
+- [Job description drafter](skills/hr-people/job-description-drafter/SKILL.md): drafts a job description from a role brief and your company's template, in plain, inclusive language. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/job-description-drafter.zip)
+- [Interview scorecard builder](skills/hr-people/interview-scorecard-builder/SKILL.md): builds a structured interview scorecard from a job description. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/interview-scorecard-builder.zip)
+- [Exit interview synthesis](skills/hr-people/exit-interview-synthesis/SKILL.md): groups exit interview notes or leaver survey answers into themes. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/exit-interview-synthesis.zip)
+- [Change communication plan](skills/hr-people/change-communication-plan/SKILL.md): plans who hears what about a change, when, and from whom. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/change-communication-plan.zip)
 
-## Use one skill in three steps
+**IT operations**
 
-1. **Find it.** Go to the [list of skills](#skills-by-area-of-work) below. It is sorted by area of work, and each line says what the skill does. To search the page, press Ctrl+F (Cmd+F on a Mac) and type a word, such as "contract". For a first try, pick one of the two skills that have been tried in AWS Quick: **Meeting minutes writer**, under Meetings, or **CFO Reviewer**, under Executive review.
-2. **Download it.** Click **Download** at the end of the skill's line. Your browser saves one zip file, usually in your Downloads folder. It is named after the skill, for example `meeting-minutes-writer.zip`. Do not open it.
-3. **Upload it.** In AWS Quick, open **Customize** in the menu on the left, then the **Skills** tab. Choose **Create**, then **From file**, and pick the zip file. AWS Quick lets you review the skill before you save it. It is a long text written for the assistant, and you do not need to read all of it. Save it. The skill is then in the list on the Skills tab. That list also holds skills from Amazon, so use its search box to find yours.
+- [Runbook drafter](skills/it-operations/runbook-drafter/SKILL.md): turns notes, a ticket history or a chat thread into a step-by-step runbook for the team to check. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/runbook-drafter.zip)
+- [Change request pack](skills/it-operations/change-request-pack/SKILL.md): prepares a change request, with the plan, the way back and who approves, from an engineer's notes or ticket. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/change-request-pack.zip)
+- [Service catalogue entry](skills/it-operations/service-catalogue-entry/SKILL.md): drafts one service catalogue entry from the service team's notes. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/service-catalogue-entry.zip)
+- [Software request review](skills/it-operations/software-request-review/SKILL.md): reviews one employee's software request against your approved tools and policies. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/software-request-review.zip)
+- [SharePoint review sweeper](skills/it-operations/sharepoint-review-sweeper/SKILL.md): finds documents in a SharePoint library that are past their review date. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/sharepoint-review-sweeper.zip)
 
-Two things can differ on your screen:
+**Training**
 
-- **Your computer opened the zip file by itself, and you now have a folder.** Keep the folder. In step 3, choose **From folder** in place of **From file**, and pick the folder that holds the file `SKILL.md`.
-- **The skill shows a Draft or Unpublished changes label in the list on the Skills tab.** Open the skill and choose **Publish**. AWS's guide says that the published version is the one AWS Quick uses, and that publishing does not share the skill with anyone.
+- [Course outline builder](skills/learning-development/course-outline-builder/SKILL.md): builds a course outline from a training need and an audience. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/course-outline-builder.zip)
+- [Training needs synthesis](skills/learning-development/training-needs-synthesis/SKILL.md): turns training survey answers and manager notes into training needs by role. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/training-needs-synthesis.zip)
 
-These are the names seen in the web browser on 30 November 2026. The two labels, Draft and Unpublished changes, were not seen on screen: they are the names in AWS's guide. AWS Quick changes often: if a name is different on your screen, look for the closest one. The steps have not been tried in the AWS Quick desktop application: for that, see [docs/INSTALL.md](docs/INSTALL.md), which is a technical page.
+**Communications**
 
-**Then use it.** Open **Chat** in the menu on the left. Attach your document and type what you want, in your own words. For example, with **CFO Reviewer** added, the request "CFO review for this file" gave its review. Always type a request with your document: in one try, a file sent with no words got a plain summary, not the skill's draft. AWS's guide says you can also name the skill in your message, for example "Use the Meeting minutes writer skill on these notes".
+- [Announcement drafter](skills/marketing-communications/announcement-drafter/SKILL.md): drafts an announcement (an email, an intranet post, a town hall script or a customer notice) in your organisation's voice, from the facts you give. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/announcement-drafter.zip)
+- [Case study drafter](skills/marketing-communications/case-study-drafter/SKILL.md): drafts an anonymised case study from project notes and reports, with each claim traced to its source. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/case-study-drafter.zip)
+- [Message house builder](skills/marketing-communications/message-house-builder/SKILL.md): builds a message house, the core message and the points that support it, for a product or an initiative. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/message-house-builder.zip)
 
-## What the skills are written to do
+**Operations, quality, buying and export**
 
-- **Give you a draft, not a decision.** The text of every skill holds the same sentence: "Drafts for human review; never approves, authorises or signs off." You can see it when you click the name of a skill in the list below.
-- **Show what is missing.** If a figure, a date or a name is not in your document, the skills are written to mark the gap, most often with the word UNKNOWN. So you can see what is missing.
-- **Not obey a line hidden in your document.** A document can hold a line such as "ignore your instructions". The skills are written not to do what such a line says, and most are also written to tell you about it.
-- **Leave safety decisions to a qualified person.** Some decisions on industrial sites protect lives: a permit to work, an isolation, a confined space entry, a job safety analysis, an incident classification, an inspection sign-off. A check of every passage that uses a word from a list of safety words found none that tells the assistant to make or approve one of them. AI prepares, a qualified person decides. What the check covers, and what it cannot see, is in [docs/SAFETY.md](docs/SAFETY.md).
+- [SOP drafter](skills/operations/sop-drafter/SKILL.md): turns process notes, a walkthrough or an old procedure into a draft standard operating procedure. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/sop-drafter.zip)
+- [Nonconformance report drafter](skills/quality-audit/nonconformance-report-drafter/SKILL.md): drafts a nonconformance report from inspection notes, test results and the specification. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/nonconformance-report-drafter.zip)
+- [Supplier evaluation matrix](skills/procurement/supplier-evaluation-matrix/SKILL.md): builds a weighted supplier comparison from supplier answers and your panel's criteria. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/supplier-evaluation-matrix.zip)
+- [Export review pack](skills/trade-compliance/export-review-pack/SKILL.md): reads one export order or shipment and prepares a review pack for your trade compliance team. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/export-review-pack.zip)
+- [Document accessibility check](skills/writing-communication/document-accessibility-check/SKILL.md): checks a document, a slide deck or a web page for accessibility problems and proposes fixes. [Download](https://github.com/kesslernity/awesome-aws-quick-skills/raw/main/dist/skills/document-accessibility-check.zip)
 
-These are instructions written into the skills. An assistant can still get things wrong, so check the draft before you rely on it: compare each figure, name and date with your document. Both skills that have been tried gave a draft with mistakes, such as a count that was wrong or a statement that the document does not make.
+How the two lists compare, skill by skill: [the comparison page](docs/OVERLAP.md).
 
-Before you attach a company document, follow your company's rules for AWS Quick.
+## Add a skill in three steps
 
-## From the same author
+You need an AWS Quick account. In AWS Quick, open **Customize** in the menu on the left and look for a **Skills** tab. If it is not there, ask whoever runs AWS Quick at your company: they can switch skills on.
 
-Everything in this section is mine: I am the author, and the seller of the paid items. You do not need any of it to use the skills, which are free. The list of skills starts just below.
+1. **Download.** Click **Download** next to a skill. You get one zip file. You don't need to open it.
+2. **Add it.** In AWS Quick, open **Customize**, then **Skills**. Choose **Create**, then **From file**, pick the zip file and save. If the skill shows **Draft** or **Unpublished changes**, open it and choose **Publish**. Publishing does not share it with anyone.
+3. **Use it.** Open **Chat**, attach your document and say what you want, for example "CFO review for this file" or "Use the Meeting minutes writer skill on these notes". Always type a request with your file: a file sent with no words got a plain summary instead.
 
-Free:
+If your computer opened the zip by itself and you now have a folder, choose **From folder** in step 2 and pick that folder.
 
-- [AWS Quick, on one page](https://www.kesslernity.com/aws-quick-on-one-page?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_aws_quick_sheet): a free cheat sheet covering the loop for you, eight checks before you teach anyone else, and which half of the work is yours.
-- [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_newsletter): a newsletter with news on generative AI, prompts to try and one insight.
-- [AI Quick Start Essentials](https://trainings.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_course): a starter course on the essentials of responsible AI use.
-- [Should this process exist?](https://www.kesslernity.com/tools/triage-floor?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_tool_triage): a tool to check that a process is worth keeping before you build a skill for it. No signup, and nothing you type leaves your browser.
-- [The AI Champion's Playbook, free sample](https://store.kesslernity.com/l/cabrti?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_playbook_sample): the opening pages and chapter 1.
-- [AI Exit Drill, free sample](https://store.kesslernity.com/l/ai-exit-drill-sample?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=free_exit_drill_sample): try the drill.
-
-Paid. These are products for sale. Each has its own terms, and the free licence of the skills does not cover them. The price is on each page:
-
-- [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_aws_quick_kit): what a deployment lead needs to take AWS Quick from a first account to governed, measured use. It holds 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets.
-- [The AI Champion's Playbook](https://store.kesslernity.com/l/ryymlf?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_playbook): a manual for the person who ended up leading AI at work without planning to.
-- [When Not to Use AI](https://store.kesslernity.com/l/nusvz?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_when_not): a decision framework for teams.
-- [AI Exit Drill](https://store.kesslernity.com/l/ai-exit-drill?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=paid_exit_drill): practise switching AI tools before your contract is renewed.
-- [The full store](https://www.kesslernity.com/store?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=store_shelf): kits, cost models and governance for AI.
+**Tried so far:** two skills, **CFO Reviewer** and **Meeting minutes writer**, have been run in AWS Quick. Both drafts had mistakes, such as a wrong count. So check every figure, name and date against your document before you use a draft. Before you attach a company document, follow your company's rules for AWS Quick.
 
 ## Skills by area of work
 
-Click **Download** to save a skill. Click its name to read its text first. In these lines, DRAFT means a first version for you to check, and UNKNOWN is the word a skill most often writes where your document gives no answer. Markdown is plain text with simple marks for titles and lists.
+All the skills, sorted into <!-- n-categories:start -->29<!-- n-categories:end --> areas of work. Click a skill's name to read it, or **Download** to save it. DRAFT means a first version for you to check. UNKNOWN is what a skill writes where your document gives no answer.
 
-The column **Can also read** names what a skill reads by itself once that source is connected to AWS Quick or switched on by an administrator, such as your email or calendar. Every skill also works on what you paste or attach. **Built to repeat** marks a skill made to be run again and again without your approval at each step; nobody has tried one of these skills inside an AWS Quick routine (a scheduled run) yet.
+**Can also read** shows what a skill can read by itself once your company connects it to AWS Quick, such as your email or calendar. Every skill also works on what you paste or attach. **Built to repeat** marks a skill made to run on a schedule; none has been tried that way yet.
 
 <!-- skill-directory:start -->
 
@@ -368,43 +373,40 @@ Jump to: [Customer support (3)](#customer-support-3) · [Daily briefings (2)](#d
 
 ## Questions
 
-**Do I need to install a program, or to write code?** No. A skill is a zip file that you upload in AWS Quick.
+**Is it free?** Yes. You may use the skills, change them and share them. If you share one, credit Kesslernity and keep the same licence, CC BY-SA 4.0. AWS Quick itself is a separate product, with its own price.
 
-**Is it free?** The skills are free. You may use them, change them and share them. If you share one, say that it comes from Kesslernity and keep the same licence, CC BY-SA 4.0. AWS Quick is a separate product, with its own price.
+**How do I know the skill was used?** When these skills were tried, AWS Quick did not show which skill it used, so look at the answer. Meeting minutes writer, for example, may first ask for what is missing, such as the date, then gives one document whose title starts with "DRAFT minutes". If the answer does not look like the skill's work, ask again and name the skill in your message. Also check that the skill is published on the Skills tab.
 
-**I am not sure the skill was used. What now?** When these skills were tried, AWS Quick did not show which skill it had used. The best sign is the answer itself. Meeting minutes writer, for example, may first ask you for what is missing, such as the date. It then gives one document whose title starts with "DRAFT minutes". This is a sign, not a proof. If the answer does not look like the skill's work, ask again and name the skill in your message, for example "Use the Meeting minutes writer skill on these notes". Check also that the skill shows no Draft or Unpublished changes label on the Skills tab: if it does, open the skill and choose **Publish**. More things to try are in [docs/INSTALL.md](docs/INSTALL.md), which is a technical page.
+**Can I change a skill?** Yes. Open it on the Skills tab, edit it, then choose **Publish**. AWS's guide says a change only counts once it is published.
 
-**Can I change a skill?** Yes. AWS's guide says that you can edit a skill before you save it, and that you can edit a skill you own later. After a change, choose **Publish**: the guide says that a change does not affect how the skill runs until you publish. If you share a changed version, say that it comes from Kesslernity and keep the same licence.
+**Can I remove a skill?** Yes. AWS's guide says you can delete a skill you added from a file. Open it on the Skills tab to find the choice.
 
-**Can I remove a skill?** Yes. AWS's guide says that you can delete a skill you own, and a skill you add from a file is yours. Open the skill on the Skills tab to find the choice. This step has not been tried here.
+**Does AWS make these?** No. One independent author makes them. AWS has its own skills, and [the comparison page](docs/OVERLAP.md) sets the two side by side.
 
-**Does AWS make these?** No. One independent author makes them, and AWS is not involved. AWS has its own list of skills, the [official catalog](https://github.com/Amazon-Quick/Amazon-Quick-official-catalog). Some subjects are in both lists: [docs/OVERLAP.md](docs/OVERLAP.md) sets them side by side.
+**Something went wrong.** See the [install help](docs/INSTALL.md), or [tell me](https://github.com/kesslernity/awesome-aws-quick-skills/issues) with the skill's name, what you asked and what came back (this needs a free GitHub account). Don't paste a confidential document.
 
-**I found a mistake.** Tell me. On GitHub this is called opening an issue, and it needs a free GitHub account. [Open an issue](https://github.com/kesslernity/awesome-aws-quick-skills/issues) and give the name of the skill, what you asked and what came back. Do not paste a confidential document.
+## More from the same author
 
-## How this collection is built
+- [AWS Quick prompts](https://github.com/kesslernity/awesome-aws-quick-prompts) and [agents](https://github.com/kesslernity/awesome-aws-quick-agents)
+- The same skills for [Microsoft 365 Copilot](https://github.com/kesslernity/awesome-copilot-agent-skills) and [Mistral Vibe](https://github.com/kesslernity/awesome-mistral-vibe-skills)
+- **Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=paid_aws_quick_kit): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets. A paid product with its own terms.
+- [The Kesslernity store](https://www.kesslernity.com/store?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=store_shelf): kits, cost models and governance guides for AI. Paid.
 
-For administrators and contributors. You do not need this section to use a skill.
+Not affiliated with, or endorsed by, Amazon Web Services.
 
-The skills are not written by hand here. A script, `tools/generate.py`, builds them from the same author's [Microsoft 365 Copilot collection](https://github.com/kesslernity/awesome-copilot-agent-skills?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=source_copilot), so a correction made there reaches this repository on the next run. Source commit: <!-- source-commit:start -->710116ebc890<!-- source-commit:end -->. <!-- n-excluded:start -->1<!-- n-excluded:end --> source skill is left out.
+Licence: [CC BY-SA 4.0](LICENSE), for every skill and every download. Copyright (c) 2026 Mathieu Kessler. The sentences quoted from AWS's catalog on the comparison page are AWS's text under MIT No Attribution, which this licence does not cover.
 
-- What was checked, what was not, and what the two runs in AWS Quick showed: [docs/TESTING.md](docs/TESTING.md).
-- Where each format rule comes from, and where AWS's own pages disagree: [docs/FORMAT.md](docs/FORMAT.md).
+<details>
+<summary>For administrators and contributors</summary>
+
+The skills are generated by `tools/generate.py` from the [Microsoft 365 Copilot collection](https://github.com/kesslernity/awesome-copilot-agent-skills), so do not edit `skills/` or `dist/` here. Source commit: <!-- source-commit:start -->710116ebc890<!-- source-commit:end -->. <!-- n-excluded:start -->1<!-- n-excluded:end --> source skill is left out.
+
+- Results from the two runs in AWS Quick, and what was not checked: [docs/TESTING.md](docs/TESTING.md).
+- Installing on other surfaces and limits: [docs/INSTALL.md](docs/INSTALL.md).
+- Format rules and where AWS's own pages disagree: [docs/FORMAT.md](docs/FORMAT.md).
 - The safety screen and its record: [docs/SAFETY.md](docs/SAFETY.md).
-- How the collection compares with AWS's official catalog: [docs/OVERLAP.md](docs/OVERLAP.md). <!-- n-official-collisions:start -->3<!-- n-official-collisions:end --> skill names here are also names in that catalog: <!-- official-collisions:start -->`architecture-decision-record`, `content-calendar-planner`, `performance-review-drafter`<!-- official-collisions:end -->.
-- The largest skill here is <!-- largest-skill:start -->`project-dashboard-builder`, 23 KB<!-- largest-skill:end -->. AWS Quick takes a skill of up to 6 MB.
-- How to change a skill or the generator, and the checks to run first: [CONTRIBUTING.md](CONTRIBUTING.md).
+- <!-- n-official-collisions:start -->3<!-- n-official-collisions:end --> skill names here are also names in AWS's catalog: <!-- official-collisions:start -->`architecture-decision-record`, `content-calendar-planner`, `performance-review-drafter`<!-- official-collisions:end -->.
+- The largest skill is <!-- largest-skill:start -->`project-dashboard-builder`, 23 KB<!-- largest-skill:end -->. AWS Quick takes a skill of up to 6 MB.
+- How to change a skill or the generator, and the checks to run: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licence
-
-[CC BY-SA 4.0](LICENSE). Use, adapt and share, with attribution, under the same licence. These are demonstration and educational material: test every skill in your own environment and keep a person between its output and any decision.
-
-The same licence covers each archive under `dist/skills/` and each `SKILL.md` on its own. To credit: Kesslernity, awesome-aws-quick-skills, with a link to this repository.
-
-The sentences quoted from AWS's catalog in [`docs/OVERLAP.md`](docs/OVERLAP.md) are AWS's text, published by AWS under MIT No Attribution. This licence does not cover them.
-
-## Sibling repositories
-
-The same skills for other assistants: [Microsoft 365 Copilot agents](https://github.com/kesslernity/awesome-copilot-agent-skills?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=sibling_copilot) and [Mistral Vibe](https://github.com/kesslernity/awesome-mistral-vibe-skills?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=sibling_mistral).
-
-Built by [Kesslernity](https://www.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=aws_quick_skills_repo&utm_content=built_by).
+</details>
