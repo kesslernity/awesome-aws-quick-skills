@@ -49,7 +49,7 @@ Two parts of the README are written by hand and can go stale:
 - **"30 skills you won't find in AWS's own list".** It is the "No counterpart found" list of [`docs/OVERLAP.md`](docs/OVERLAP.md), with a plain sentence per skill. When `tools/overlap-data.json` changes, update that list, its count and its date with it.
 - **"Tried so far".** It says only what [`docs/TESTING.md`](docs/TESTING.md) shows. Change it when a new run is recorded there, not before.
 
-The three links at the top (free course, newsletter, AI Seat Index) and the paid lines under "More from the same author" carry `utm_campaign=awsq_skills`. Paid products stay below the list of skills.
+The three links at the top (free course, newsletter, AI Seat Index) and the free cheat sheet and paid lines under "More from the same author" carry `utm_campaign=awsq_skills`. Paid products stay below the list of skills.
 
 ## The list of skills
 

@@ -389,6 +389,7 @@ Jump to: [Customer support (3)](#customer-support-3) · [Daily briefings (2)](#d
 
 - [AWS Quick prompts](https://github.com/kesslernity/awesome-aws-quick-prompts) and [agents](https://github.com/kesslernity/awesome-aws-quick-agents)
 - The same skills for [Microsoft 365 Copilot](https://github.com/kesslernity/awesome-copilot-agent-skills) and [Mistral Vibe](https://github.com/kesslernity/awesome-mistral-vibe-skills)
+- **New to AWS Quick?** [AWS Quick, on one page](https://www.kesslernity.com/aws-quick-on-one-page?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=free_aws_quick_sheet) is a free cheat sheet: how to work with AWS Quick, eight checks before you teach anyone else, and which half of the work stays yours. Three printable pages.
 - **Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=paid_aws_quick_kit): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets. A paid product with its own terms.
 - [The Kesslernity store](https://www.kesslernity.com/store?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=store_shelf): kits, cost models and governance guides for AI. Paid.
 
