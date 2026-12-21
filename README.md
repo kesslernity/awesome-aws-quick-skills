@@ -2,15 +2,13 @@
 
 **<!-- n-skills:start -->130+<!-- n-skills:end --> ready-made skills for AWS Quick.** A skill teaches AWS Quick one job: review a business case the way a finance director would, turn rough notes into minutes, draft a job description or a runbook. You add it once. After that, you ask for the job in your own words. No program to install, no code to write.
 
+> **Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=first_screen_paid): a 90-day plan, the governance checklist and the cost math, paid once.
+>
+> **Free AI tips for work, every Tuesday:** the [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=hero) newsletter, a four minute read.
+>
+> **All four free AWS Quick libraries:** **Skills** (this page) · [Agents](https://github.com/kesslernity/awesome-aws-quick-agents) · [Prompts](https://github.com/kesslernity/awesome-aws-quick-prompts) · [Flows](https://github.com/kesslernity/awesome-aws-quick-flows)
+
 Every skill is written to give you a draft. None is written to send, post, approve or sign anything for you: that step stays yours, after you have checked the draft.
-
-**New to AI at work?** [AI Quick Start Essentials](https://trainings.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=hero) is a free 35 minute course on using AI well and safely.
-
-**Want practical AI tips?** [AI at Work](https://newsletter.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=hero) is a free newsletter every Tuesday with practical AI tips for your work. A four minute read.
-
-**Comparing AI tools?** [AI Seat Index](https://aiseatindex.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=free_tools) lists what each enterprise AI seat costs and what comes with it, each price sourced and dated.
-
-**Rolling AWS Quick out at work?** [The AWS Quick Deployment Kit, $97](https://store.kesslernity.com/l/aws-quick-deployment-kit?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=first_screen_paid): 27 field guides, a 90-day plan, a governance checklist, ten agent configurations and worksheets. A paid product with its own terms.
 
 ## 30 skills you won't find in AWS's own list
 
@@ -408,6 +406,8 @@ Four free libraries for AWS Quick, from the same author:
 
 ## More from the same author
 
+- **New to AI at work?** [AI Quick Start Essentials](https://trainings.kesslernity.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=hero) is a free 35 minute course on using AI well and safely.
+- **Comparing AI tools?** [AI Seat Index](https://aiseatindex.com/?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=free_tools) lists what each enterprise AI seat costs and what comes with it, each price sourced and dated.
 - The same skills for [Microsoft 365 Copilot](https://github.com/kesslernity/awesome-copilot-agent-skills) and [Mistral Vibe](https://github.com/kesslernity/awesome-mistral-vibe-skills)
 - **New to AWS Quick?** [AWS Quick, on one page](https://www.kesslernity.com/aws-quick-on-one-page?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=free_aws_quick_sheet) is a free cheat sheet: how to work with AWS Quick, eight checks before you teach anyone else, and which half of the work stays yours. Three printable pages.
 - [The Kesslernity store](https://www.kesslernity.com/store?utm_source=github&utm_medium=readme&utm_campaign=awsq_skills&utm_content=store_shelf): kits, cost models and governance guides for AI. Paid.
