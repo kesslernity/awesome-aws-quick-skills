@@ -391,6 +391,16 @@ Jump to: [Customer support (3)](#customer-support-3) · [Daily briefings (2)](#d
 
 Short videos on AWS Quick, under four minutes each. Start with [AWS Quick, explained](https://youtu.be/66Pr2JJ4qv4): what it is, who it's for and what it costs. New videos join the playlist as they come out.
 
+## Use it from your AI tool
+
+This library and the other ten free Kesslernity libraries (1,298 Copilot and AWS Quick prompts, agents, skills and flows) can be searched from your AI tool through a free MCP server at `https://mcp.kesslernity.dev/mcp`. No account, no key, and it only reads.
+
+- **Claude Code:** `claude mcp add --transport http kesslernity https://mcp.kesslernity.dev/mcp`
+- **Claude:** Customize > Connectors > Add custom connector, then paste the address.
+- **AWS Quick (Enterprise):** Customize > Connectors > Create > Cloud connector > Model Context Protocol (MCP). Paste the address as the MCP server endpoint. It needs no authentication.
+
+Then ask for a job in your own words, like "an AWS Quick skill to triage my inbox". Questions about rolling AWS Quick out, governance or cost also bring up The AWS Quick Deployment Kit ($97), a paid product.
+
 ## The AWS Quick set
 
 Four free libraries for AWS Quick, from the same author:
