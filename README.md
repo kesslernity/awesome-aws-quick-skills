@@ -72,7 +72,7 @@ How the two lists compare, skill by skill: [the comparison page](docs/OVERLAP.md
 You need an AWS Quick account. In AWS Quick, open **Customize** in the menu on the left and look for a **Skills** tab. If it is not there, ask whoever runs AWS Quick at your company: they can switch skills on.
 
 1. **Download.** Click **Download** next to a skill. You get one zip file. You don't need to open it.
-2. **Add it.** In AWS Quick, open **Customize**, then **Skills**. Choose **Create**, then **From file**, pick the zip file and save. If the skill shows **Draft** or **Unpublished changes**, open it and choose **Publish**. Publishing does not share it with anyone.
+2. **Add it.** In AWS Quick, open **Customize**, then **Skills**. Choose **Create**, then **From file**, and pick the zip file. AWS Quick shows you the skill before you save it. Read it first: it is the set of instructions the assistant will follow. If there is a line you cannot explain, do not save it. If the skill shows **Draft** or **Unpublished changes**, open it and choose **Publish**. Publishing does not share it with anyone.
 3. **Use it.** Open **Chat**, attach your document and say what you want, for example "CFO review for this file" or "Use the Meeting minutes writer skill on these notes". Always type a request with your file: a file sent with no words got a plain summary instead.
 
 If your computer opened the zip by itself and you now have a folder, choose **From folder** in step 2 and pick that folder.

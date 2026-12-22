@@ -10,14 +10,14 @@ You need permission to use skills. An administrator can restrict skills through 
 2. In AWS Quick, open the **Skills** page. In the web browser on 30 November 2026 it was the **Skills** tab under **Customize**.
 3. Choose **Create**, and then choose **From file**.
 4. Select the `.zip` file.
-5. Review the skill, and then save it.
+5. Read the skill: it is the set of instructions the assistant will follow. If there is a line you cannot explain, do not save it. Otherwise, save it.
 
 ## From the folder
 
 1. Clone this repository, or download it and unzip it, or use the folder your computer made from one skill's zip.
 2. On the **Skills** page, choose **Create**, and then choose **From folder**.
 3. Select the skill's own folder: `skills/<category>/<name>/` in the repository, or the folder your computer made from the zip. It is the folder that holds `SKILL.md`, not the category above it.
-4. Review the skill, and then save it.
+4. Read the skill: it is the set of instructions the assistant will follow. If there is a line you cannot explain, do not save it. Otherwise, save it.
 
 ## From the single file
 
