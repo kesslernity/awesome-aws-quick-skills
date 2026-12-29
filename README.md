@@ -387,7 +387,7 @@ Jump to: [Customer support (3)](#customer-support-3) · [Daily briefings (2)](#d
 
 ## Videos
 
-**[Watch the AWS Quick playlist on YouTube](https://www.youtube.com/playlist?list=PLXC7umP7uZ9M)**
+**[Watch the AWS Quick playlist on YouTube](https://www.youtube.com/playlist?list=PLcHbv0kyS--I)**
 
 Short videos on AWS Quick, under four minutes each. Start with [AWS Quick, explained](https://youtu.be/66Pr2JJ4qv4): what it is, who it's for and what it costs. New videos join the playlist as they come out.
 
